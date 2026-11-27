@@ -298,6 +298,17 @@ const PATCHES = [
       '  SUt as $,',
   },
   {
+    // Scatterplot in tab reads scopes from props, as before Vitessce 4.1.1;
+    // its uid has no layout entry for Vitessce's lookup (qht: useViewMapping,
+    // Ga, fee: scope hooks, t: view props)
+    name: 'scatterplot tab scopes',
+    find: '] = qht(g), y = VN(), C = Y8(e);',
+    replace:
+      '] = gatewayViewMapping(t, qht(g), Ga(t.coordinationScopes || {}), ' +
+      'fee(t.coordinationScopes || {}, t.coordinationScopesBy || {})), ' +
+      'y = VN(), C = Y8(e);',
+  },
+  {
     // Auto-fill in beta spatial view (gt: segmentation channel coordination)
     name: 'auto-fill',
     find: 'S, w, X.SEGMENTATION_LAYER, X.SEGMENTATION_CHANNEL), vt = Fc([',
@@ -352,7 +363,7 @@ function patchVitessce() {
         'GatewayGeneChips, gatewayGeneChipsHeight, GatewaySetButtons, ' +
         'gatewayNoteSoloClick, gatewayTakeSoloClick, gatewayRowGroupExtent, ' +
         'gatewayMicronsPerUnit, gatewayScaleBarLayers, gatewaySetColourIndex, ' +
-        'gatewayCompleteSetColours';
+        'gatewayCompleteSetColours, gatewayViewMapping';
       const header = `import { ${names} } from ${JSON.stringify(PATCH_MODULE)};\n`;
       return { code: header + patched, map: null };
     },

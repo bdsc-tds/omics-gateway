@@ -1,4 +1,4 @@
-import { A as e, B as t, Q as n, V as r, X as i, Z as a, at as o, b as s, c, it as l, n as u, nt as d, o as f, p, rt as m, s as h, st as g, t as _, tt as v, y } from "./index-BL5KKRfQ-D5PXd8WW.js";
+import { A as e, B as t, Q as n, V as r, X as i, Z as a, at as o, b as s, c, it as l, n as u, nt as d, o as f, p, rt as m, s as h, st as g, t as _, tt as v, y } from "./index-BL5KKRfQ-Cs_nBkOH.js";
 //#region node_modules/scheduler/cjs/scheduler.production.js
 var b = /* @__PURE__ */ o(((e) => {
 	function t(e, t) {
@@ -19168,7 +19168,8 @@ function ve(e) {
 			...i,
 			...d.coordinationScopes
 		},
-		coordinationScopesBy: d.coordinationScopesBy ?? a
+		coordinationScopesBy: d.coordinationScopesBy ?? a,
+		gatewayTab: !0
 	}) : null;
 	return (0, x.createElement)("div", {
 		ref: l,

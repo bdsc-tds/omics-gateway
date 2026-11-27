@@ -43,4 +43,6 @@ The build patches Vitessce's prebuilt code as it reads it. Each patch in `vite.c
 
 ## Internals
 
+* **scatterplot tab scopes**: since Vitessce 4.1.1 the scatterplot looks up its coordination scopes in the config's layout by its own ID instead of taking them from its props. A scatterplot shown as a tab of the gateway's tab view has an ID of its own that the layout lacks, so it found no scopes and showed no data; with the `gatewayTab` prop, which the tab view passes, it takes them from its props again, including the tab's own scopes. Search for `circleScaleFactor`; the snippet follows it.
+
 * **view internals**: exports the hooks and components that the gateway's own views (`gateway_views.js`) need (data loading, the panel title bar, coordination types), which the `vitessce` package does not export. They are imported through the `gateway-vitessce-internals` alias, which `vite.config.js` points at the main chunk by its file name: update `VITESSCE_CHUNK` after each upgrade. The snippet is the chunk's final `export` statement; search for `Unrecognized URL Param Version` just above it.

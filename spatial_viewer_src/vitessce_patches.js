@@ -64,6 +64,12 @@ export function gatewayGeneMappingUrl() {
   return new URL(GENE_MAPPING_PATH, import.meta.url).href;
 }
 
+// Scatterplot's [scopes, scopesBy, values]: gateway tab's own from props,
+// else Vitessce's mapping by view uid; hooks run either way, keeping order
+export function gatewayViewMapping(props, mapping, scopes, scopesBy) {
+  return props.gatewayTab ? [scopes, scopesBy, undefined] : mapping;
+}
+
 // Vega-Lite's default step for discrete axes, which also sizes dot plot's
 // largest circle (19 px measured), so rows this tall never overlap
 const DOT_PLOT_ROW_HEIGHT = 20;

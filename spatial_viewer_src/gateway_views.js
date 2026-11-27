@@ -11,7 +11,8 @@
  * once, switched by buttons after shown view's title. Grid passes every view
  * registered view types, so inner components come from same bundle copy.
  * Each tab keeps own coordination scopes, from view's props, over tab view's
- * auto-initialised ones.
+ * auto-initialised ones; gatewayTab prop makes scatterplot read them from
+ * props too (see vite.config.js).
  *
  * Sample thumbnails: study config's samples as static H&E or DAPI images made
  * by config generator (live spatial views would load every sample at once);
@@ -476,6 +477,7 @@ function Tabs(props) {
           ...tab.coordinationScopes,
         },
         coordinationScopesBy: tab.coordinationScopesBy ?? coordinationScopesBy,
+        gatewayTab: true,
       })
     : null;
   return h(
