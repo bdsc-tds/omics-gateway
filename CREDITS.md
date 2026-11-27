@@ -23,4 +23,4 @@ Vendored under `omics_gateway/static/vendor/` so no third-party CDN is contacted
 | [parquet-wasm](https://github.com/kylebarron/parquet-wasm), Vitessce's custom build `2c23652` | 0.7.1 | MIT or Apache-2.0 |
 | Vitessce's Ensembl-to-gene-symbol table (`genes_filtered.json`, from `data-1.vitessce.io`) | 2025-06-16 | Not stated |
 
-`omics_gateway/static/vitessce/` holds a built bundle of [Vitessce](https://vitessce.io) 4.0.1 (MIT), produced from `spatial_viewer_src/`.
+`omics_gateway/static/vitessce/` holds a built bundle of [Vitessce](https://vitessce.io) 4.2.2 (MIT), produced from `spatial_viewer_src/`.

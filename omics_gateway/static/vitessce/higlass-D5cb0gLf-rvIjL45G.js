@@ -1,6 +1,6 @@
-import { Ct as e, Ot as t, St as n, _t as r, bt as i, c as a, ft as o, lt as s, xt as c } from "./index-CDVgyDq2-WsDkulZ2.js";
-//#region node_modules/vitessce/dist/higlass-e9_JY6_6.js
-var l = /* @__PURE__ */ t(e(), 1), u = /* @__PURE__ */ t(n(), 1), d = r();
+import { $ as e, D as t, X as n, et as r, m as i, nt as a, st as o, tt as s, w as c } from "./index-BL5KKRfQ-D5PXd8WW.js";
+//#region node_modules/vitessce/dist/higlass-D5cb0gLf.js
+var l = /* @__PURE__ */ o(a(), 1), u = /* @__PURE__ */ o(s(), 1), d = n();
 function f(e) {
 	var t = this.constructor;
 	return this.then(function(n) {
@@ -228,8 +228,8 @@ function k() {
 		return s;
 	}, D;
 }
-var A = /* @__PURE__ */ a(k());
-typeof globalThis > "u" && (typeof self < "u" ? self.globalThis = self : typeof i < "u" && (i.globalThis = i)), globalThis.Promise || (globalThis.Promise = b), Object.assign || (Object.assign = A);
+var A = /* @__PURE__ */ i(k());
+typeof globalThis > "u" && (typeof self < "u" ? self.globalThis = self : typeof e < "u" && (e.globalThis = e)), globalThis.Promise || (globalThis.Promise = b), Object.assign || (Object.assign = A);
 var j = 16;
 if (Date.now && Date.prototype.getTime || (Date.now = function() {
 	return (/* @__PURE__ */ new Date()).getTime();
@@ -566,13 +566,13 @@ function Ae() {
 		}, s.prototype.off = s.prototype.removeListener, s.prototype.addListener = s.prototype.on, s.prefixed = n, s.EventEmitter = s, e.exports = s;
 	}(Oe)), Oe.exports;
 }
-var je = /* @__PURE__ */ a(Ae()), Me = {}, Ne = { exports: {} }, Pe = Ne.exports, Fe;
+var je = /* @__PURE__ */ i(Ae()), Me = {}, Ne = { exports: {} }, Pe = Ne.exports, Fe;
 function Ie() {
 	return Fe || (Fe = 1, function(e, t) {
 		(function(n) {
-			var r = t && !t.nodeType && t, i = e && !e.nodeType && e, a = typeof s == "object" && s;
+			var r = t && !t.nodeType && t, i = e && !e.nodeType && e, a = typeof c == "object" && c;
 			(a.global === a || a.window === a || a.self === a) && (n = a);
-			var o, c = 2147483647, l = 36, u = 1, d = 26, f = 38, p = 700, m = 72, h = 128, g = "-", _ = /^xn--/, v = /[^\x20-\x7E]/, y = /[\x2E\u3002\uFF0E\uFF61]/g, b = {
+			var o, s = 2147483647, l = 36, u = 1, d = 26, f = 38, p = 700, m = 72, h = 128, g = "-", _ = /^xn--/, v = /[^\x20-\x7E]/, y = /[\x2E\u3002\uFF0E\uFF61]/g, b = {
 				overflow: "Overflow: input needs wider integers to process",
 				"not-basic": "Illegal input >= 0x80 (not a basic code point)",
 				"invalid-input": "Invalid input"
@@ -612,20 +612,20 @@ function Ie() {
 				return S(r + (x + 1) * e / (e + f));
 			}
 			function N(e) {
-				var t = [], n = e.length, r, i = 0, a = h, o = m, s, f, p, _, v, y, b, x, C;
-				for (s = e.lastIndexOf(g), s < 0 && (s = 0), f = 0; f < s; ++f) e.charCodeAt(f) >= 128 && T("not-basic"), t.push(e.charCodeAt(f));
-				for (p = s > 0 ? s + 1 : 0; p < n;) {
-					for (_ = i, v = 1, y = l; p >= n && T("invalid-input"), b = A(e.charCodeAt(p++)), (b >= l || b > S((c - i) / v)) && T("overflow"), i += b * v, x = y <= o ? u : y >= o + d ? d : y - o, !(b < x); y += l) C = l - x, v > S(c / C) && T("overflow"), v *= C;
-					r = t.length + 1, o = M(i - _, r, _ == 0), S(i / r) > c - a && T("overflow"), a += S(i / r), i %= r, t.splice(i++, 0, a);
+				var t = [], n = e.length, r, i = 0, a = h, o = m, c, f, p, _, v, y, b, x, C;
+				for (c = e.lastIndexOf(g), c < 0 && (c = 0), f = 0; f < c; ++f) e.charCodeAt(f) >= 128 && T("not-basic"), t.push(e.charCodeAt(f));
+				for (p = c > 0 ? c + 1 : 0; p < n;) {
+					for (_ = i, v = 1, y = l; p >= n && T("invalid-input"), b = A(e.charCodeAt(p++)), (b >= l || b > S((s - i) / v)) && T("overflow"), i += b * v, x = y <= o ? u : y >= o + d ? d : y - o, !(b < x); y += l) C = l - x, v > S(s / C) && T("overflow"), v *= C;
+					r = t.length + 1, o = M(i - _, r, _ == 0), S(i / r) > s - a && T("overflow"), a += S(i / r), i %= r, t.splice(i++, 0, a);
 				}
 				return k(t);
 			}
 			function P(e) {
-				var t, n, r, i, a, o, s, f, p, _, v, y = [], b, x, w, E;
+				var t, n, r, i, a, o, c, f, p, _, v, y = [], b, x, w, E;
 				for (e = O(e), b = e.length, t = h, n = 0, a = m, o = 0; o < b; ++o) v = e[o], v < 128 && y.push(C(v));
 				for (r = i = y.length, i && y.push(g); r < b;) {
-					for (s = c, o = 0; o < b; ++o) v = e[o], v >= t && v < s && (s = v);
-					for (x = r + 1, s - t > S((c - n) / x) && T("overflow"), n += (s - t) * x, t = s, o = 0; o < b; ++o) if (v = e[o], v < t && ++n > c && T("overflow"), v == t) {
+					for (c = s, o = 0; o < b; ++o) v = e[o], v >= t && v < c && (c = v);
+					for (x = r + 1, c - t > S((s - n) / x) && T("overflow"), n += (c - t) * x, t = c, o = 0; o < b; ++o) if (v = e[o], v < t && ++n > s && T("overflow"), v == t) {
 						for (f = n, p = l; _ = p <= a ? u : p >= a + d ? d : p - a, !(f < _); p += l) E = f - _, w = l - _, y.push(C(j(_ + E % w, 0))), f = S(E / w);
 						y.push(C(j(f, 0))), a = M(n, x, r == i), n = 0, ++r;
 					}
@@ -1499,7 +1499,7 @@ var qt = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
 	deprecation: Pt,
 	destroyTextureCache: Rt,
 	determineCrossOrigin: Gt,
-	earcut: o,
+	earcut: t,
 	getBufferType: Ct,
 	getResolutionOfUrl: Kt,
 	hex2rgb: ft,
@@ -7585,18 +7585,18 @@ var Oo = {
 	build: function(e) {
 		e.points = e.shape.points.slice();
 	},
-	triangulate: function(e, t) {
-		var n = e.points, r = e.holes, i = t.points, a = t.indices;
-		if (n.length >= 6) {
-			Do(n, !1);
-			for (var s = [], c = 0; c < r.length; c++) {
-				var l = r[c];
-				Do(l.points, !0), s.push(n.length / 2), n = n.concat(l.points);
+	triangulate: function(e, n) {
+		var r = e.points, i = e.holes, a = n.points, o = n.indices;
+		if (r.length >= 6) {
+			Do(r, !1);
+			for (var s = [], c = 0; c < i.length; c++) {
+				var l = i[c];
+				Do(l.points, !0), s.push(r.length / 2), r = r.concat(l.points);
 			}
-			var u = o(n, s, 2);
+			var u = t(r, s, 2);
 			if (!u) return;
-			for (var d = i.length / 2, c = 0; c < u.length; c += 3) a.push(u[c] + d), a.push(u[c + 1] + d), a.push(u[c + 2] + d);
-			for (var c = 0; c < n.length; c++) i.push(n[c]);
+			for (var d = a.length / 2, c = 0; c < u.length; c += 3) o.push(u[c] + d), o.push(u[c + 1] + d), o.push(u[c + 2] + d);
+			for (var c = 0; c < r.length; c++) a.push(r[c]);
 		}
 	}
 }, ko = {
@@ -7679,13 +7679,13 @@ var No = {
 		var t = e.shape, n = e.points, r = t.x, i = t.y, a = t.width, o = t.height, s = Math.max(0, Math.min(t.radius, Math.min(a, o) / 2));
 		n.length = 0, s ? (Mo(r, i + s, r, i, r + s, i, n), Mo(r + a - s, i, r + a, i, r + a, i + s, n), Mo(r + a, i + o - s, r + a, i + o, r + a - s, i + o, n), Mo(r + s, i + o, r, i + o, r, i + o - s, n)) : n.push(r, i, r + a, i, r + a, i + o, r, i + o);
 	},
-	triangulate: function(e, t) {
+	triangulate: function(e, n) {
 		if (Qo.nextRoundedRectBehavior) {
-			ko.triangulate(e, t);
+			ko.triangulate(e, n);
 			return;
 		}
-		for (var n = e.points, r = t.points, i = t.indices, a = r.length / 2, s = o(n, null, 2), c = 0, l = s.length; c < l; c += 3) i.push(s[c] + a), i.push(s[c + 1] + a), i.push(s[c + 2] + a);
-		for (var c = 0, l = n.length; c < l; c++) r.push(n[c], n[++c]);
+		for (var r = e.points, i = n.points, a = n.indices, o = i.length / 2, s = t(r, null, 2), c = 0, l = s.length; c < l; c += 3) a.push(s[c] + o), a.push(s[c + 1] + o), a.push(s[c + 2] + o);
+		for (var c = 0, l = r.length; c < l; c++) i.push(r[c], r[++c]);
 	}
 };
 function Po(e, t, n, r, i, a, o, s) {
@@ -18824,7 +18824,7 @@ var Zg = /* @__PURE__ */ vc(/* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object
 function $g() {
 	if (Qg) return pg;
 	Qg = 1;
-	var e = Zg, t = typeof c < "u" ? (e) => c.from(e).toString("base64") : (e) => btoa(String.fromCharCode(...e)), n = typeof c < "u" ? (e) => c.from(e, "base64") : (e) => Uint8Array.from(atob(e), (e) => e.charCodeAt(0));
+	var e = Zg, t = typeof r < "u" ? (e) => r.from(e).toString("base64") : (e) => btoa(String.fromCharCode(...e)), n = typeof r < "u" ? (e) => r.from(e, "base64") : (e) => Uint8Array.from(atob(e), (e) => e.charCodeAt(0));
 	return pg.encode = function(n) {
 		return t(e.parse(n)).replace(/\+/g, "-").replace(/\//g, "_").substring(0, 22);
 	}, pg.decode = function(t) {
@@ -56307,16 +56307,16 @@ var Rj = {}, zj = {}, Bj;
 function Vj() {
 	if (Bj) return zj;
 	Bj = 1, Object.defineProperty(zj, "__esModule", { value: !0 }), zj.update = void 0;
-	var e = /* @__PURE__ */ SA(), t = Fj(), n = Mj(), r = /* @__PURE__ */ BO();
-	function i(e, i, o) {
-		if (typeof c < "u" && c.isBuffer(e) && (e = e.toString()), typeof e == "string") return i.xmlMode || i._useHtmlParser2 ? t.parse(e, i) : n.parse(e, i, o);
-		var s = e;
-		if (!Array.isArray(s) && r.isDocument(s)) return s;
-		var l = new r.Document([]);
-		return a(s, l), l;
+	var e = /* @__PURE__ */ SA(), t = Fj(), n = Mj(), i = /* @__PURE__ */ BO();
+	function a(e, a, s) {
+		if (typeof r < "u" && r.isBuffer(e) && (e = e.toString()), typeof e == "string") return a.xmlMode || a._useHtmlParser2 ? t.parse(e, a) : n.parse(e, a, s);
+		var c = e;
+		if (!Array.isArray(c) && i.isDocument(c)) return c;
+		var l = new i.Document([]);
+		return o(c, l), l;
 	}
-	zj.default = i;
-	function a(t, n) {
+	zj.default = a;
+	function o(t, n) {
 		var r = Array.isArray(t) ? t : [t];
 		n ? n.children = r : n = null;
 		for (var i = 0; i < r.length; i++) {
@@ -56325,7 +56325,7 @@ function Vj() {
 		}
 		return n;
 	}
-	return zj.update = a, zj;
+	return zj.update = o, zj;
 }
 var Hj = {}, Uj;
 function Wj() {
