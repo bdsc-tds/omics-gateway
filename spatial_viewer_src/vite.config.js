@@ -168,6 +168,13 @@ const PATCHES = [
       'gatewayPointColoursDone = useGatewayPointColours(G, fa),',
   },
   {
+    // Layer controller keeps colours of deselected genes, so edited colour
+    // survives reselection (I: featureColor, C: featureSelection)
+    name: 'point colours kept',
+    find: 'const Ke = (I ?? []).filter((It) => C.includes(It.name)), Fe =',
+    replace: 'const Ke = I ?? [], Fe =',
+  },
+  {
     // Hidden Transcript layer fetches nothing; deck.gl loads tiles of
     // invisible layers too (c: layer visible)
     name: 'point hidden no fetch',

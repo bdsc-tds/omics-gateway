@@ -1,4 +1,4 @@
-import { L as e, M as t, O as n, R as r, U as i, X as a, m as o, nt as s, st as c, w as l } from "./index-BL5KKRfQ-BKKVCwlJ.js";
+import { L as e, M as t, O as n, R as r, U as i, X as a, m as o, nt as s, st as c, w as l } from "./index-BL5KKRfQ-CPrdY855.js";
 //#region node_modules/vitessce/dist/ReactNeuroglancer-ekECc1NK.js
 var u = a(), d = /* @__PURE__ */ c(s(), 1), f = Object.defineProperty, p = (e, t, n) => t in e ? f(e, t, {
 	enumerable: !0,

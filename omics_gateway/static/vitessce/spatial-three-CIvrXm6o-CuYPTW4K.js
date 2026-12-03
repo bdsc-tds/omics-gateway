@@ -1,6 +1,6 @@
-import { S as e, X as t, it as n, l as r, nt as i, ot as a, rt as o, st as s } from "./index-BL5KKRfQ-BKKVCwlJ.js";
+import { S as e, X as t, it as n, l as r, nt as i, ot as a, rt as o, st as s } from "./index-BL5KKRfQ-CPrdY855.js";
 import { A as c, Ar as l, E as u, Ii as d, Lt as f, Qr as p, Rn as m, Rt as h, U as g, an as _, ar as v, cr as y, ea as b, fa as x, in as S, io as C, ir as w, ja as T, jn as E, jr as D, mo as O, mr as k, no as A, on as ee, or as te, pn as ne, pr as re, qa as ie, qt as j, ro as M, rr as N, sr as P, ta as ae, tr as oe, ut as se, x as F, za as ce, zi as I } from "./three.core-jkO42YB9.js";
-import { a as L, c as R, n as z, o as B, r as le, s as ue, t as V } from "./OrbitControls-Dz4aHcVL.js";
+import { a as L, c as R, n as z, o as B, r as le, s as ue, t as V } from "./OrbitControls-BVCadShf.js";
 //#region node_modules/three-stdlib/_polyfill/constants.js
 var H = /* @__PURE__ */ parseInt("187".replace(/\D+/g, "")), de = H >= 125 ? "uv1" : "uv2", fe = /* @__PURE__ */ new u(), pe = /* @__PURE__ */ new M(), me = class extends _ {
 	constructor() {
@@ -7095,7 +7095,7 @@ function Ga(e) {
 		}, Ua(e)))
 	})] });
 }
-var Ka = K.lazy(() => import("./GeometryAndMeshXR-ZKAqflUN-BTdIga48.js").catch(() => ({ default: Ga }))), qa = K.lazy(() => import("./XRSceneComponents-6J3eGjTd-DVxsfevY.js").catch(() => ({ default: () => null })));
+var Ka = K.lazy(() => import("./GeometryAndMeshXR-ZKAqflUN-DdW1wayJ.js").catch(() => ({ default: Ga }))), qa = K.lazy(() => import("./XRSceneComponents-6J3eGjTd-QQq9GnmF.js").catch(() => ({ default: () => null })));
 function Ja(e) {
 	let t = (0, K.useRef)(null), n = (0, K.useRef)(null), [r, i] = (0, K.useState)(!1), [a, o] = (0, K.useState)(!1), [s, c] = (0, K.useState)(null), [l, u] = (0, K.useState)([
 		1,
@@ -7338,7 +7338,7 @@ function Za() {
 	if (!Ya) throw Error("@react-three/xr is not loaded; call loadXRModule() first.");
 	return Ya;
 }
-var Qa = K.lazy(() => import("./XRWrapper-CvxDGpoj-BF_JaVLd.js").catch(() => ({ default: ({ children: e }) => e }))), $a = K.lazy(() => import("./XREnterButton-xYkYXv8U-C3625SBm.js").catch(() => ({ default: () => null }))), eo = (0, K.forwardRef)((e, t) => {
+var Qa = K.lazy(() => import("./XRWrapper-CvxDGpoj-Cz8cIXYj.js").catch(() => ({ default: ({ children: e }) => e }))), $a = K.lazy(() => import("./XREnterButton-xYkYXv8U-QFZAudmt.js").catch(() => ({ default: () => null }))), eo = (0, K.forwardRef)((e, t) => {
 	let [n, r] = (0, K.useState)(!1);
 	return (0, K.useEffect)(() => {
 		Xa().then(() => r(!0)).catch(() => {});

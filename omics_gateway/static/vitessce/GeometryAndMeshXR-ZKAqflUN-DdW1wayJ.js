@@ -1,7 +1,7 @@
-import { X as e, nt as t, st as n } from "./index-BL5KKRfQ-BKKVCwlJ.js";
+import { X as e, nt as t, st as n } from "./index-BL5KKRfQ-CPrdY855.js";
 import { E as r, ir as i, ro as a } from "./three.core-jkO42YB9.js";
-import { a as o, i as s } from "./OrbitControls-Dz4aHcVL.js";
-import { a as c, n as l, o as u, r as d, t as f } from "./spatial-three-CIvrXm6o-BnZg1hXz.js";
+import { a as o, i as s } from "./OrbitControls-BVCadShf.js";
+import { a as c, n as l, o as u, r as d, t as f } from "./spatial-three-CIvrXm6o-CuYPTW4K.js";
 //#region node_modules/vitessce/dist/GeometryAndMeshXR-ZKAqflUN.js
 var p = e(), m = /* @__PURE__ */ n(t(), 1);
 function h(e, t) {
