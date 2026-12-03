@@ -161,9 +161,35 @@ function knownHierarchies(live, next) {
   return names;
 }
 
+// Fit ticked sets to next sample's table: drop sets it lacks, which legends
+// would still list, and tick its sets live sample lacked, which user could
+// not untick. Hierarchies without lists (saved sets, older configs) kept
+function fitToSample(selection, livePresent, nextPresent) {
+  const fitted = selection.filter(
+    (path) => !nextPresent?.[path[0]] || path.length !== 2,
+  );
+  const hierarchies = new Set(selection.map((path) => path[0]));
+  for (const name of hierarchies) {
+    const values = nextPresent?.[name];
+    if (!values) continue;
+    const ticked = new Set(
+      selection
+        .filter((path) => path[0] === name && path.length === 2)
+        .map((path) => path[1]),
+    );
+    const seen = livePresent?.[name];
+    for (const value of values) {
+      if (ticked.has(value) || (seen && !seen.includes(value))) {
+        fitted.push([name, value]);
+      }
+    }
+  }
+  return fitted;
+}
+
 // Copy live values into next sample's config, whose scope names match; saved
 // sets' scopes, auto-initialised, are taken from live views by component
-function carrySelections(live, next) {
+function carrySelections(live, next, livePresent, nextPresent) {
   if (!live) return;
   const space = next.coordinationSpace;
   const known = knownHierarchies(live, next);
@@ -196,7 +222,11 @@ function carrySelections(live, next) {
       let value = values[scope];
       if (type === 'obsSetSelection') {
         // Sets of hierarchy next table lacks (Sample, Disease) select nothing
-        value = value.filter((path) => known.has(path[0]));
+        value = fitToSample(
+          value.filter((path) => known.has(path[0])),
+          livePresent,
+          nextPresent,
+        );
         if (!value.length && values[scope].length) continue;
       }
       space[type][scope] = value;
@@ -314,7 +344,12 @@ function Viewer({ initial }) {
     setSwitching(true);
     try {
       const next = await loadConfig(nextUrl);
-      carrySelections(liveConfig.current, next.config);
+      carrySelections(
+        liveConfig.current,
+        next.config,
+        shown.options?.presentSets,
+        next.options.presentSets,
+      );
       remountCount.current += 1;
       next.config.uid = `sample-${remountCount.current}`;
       applyOptions(next.options);

@@ -19263,37 +19263,47 @@ function Ie(e, t) {
 	for (let e of Object.values(r)) for (let t of e?.tree || []) n.add(t.name);
 	return n;
 }
-function Le(e, t) {
+function Le(e, t, n) {
+	let r = e.filter((e) => !n?.[e[0]] || e.length !== 2), i = new Set(e.map((e) => e[0]));
+	for (let a of i) {
+		let i = n?.[a];
+		if (!i) continue;
+		let o = new Set(e.filter((e) => e[0] === a && e.length === 2).map((e) => e[1])), s = t?.[a];
+		for (let e of i) (o.has(e) || s && !s.includes(e)) && r.push([a, e]);
+	}
+	return r;
+}
+function Re(e, t, n, r) {
 	if (!e) return;
-	let n = t.coordinationSpace, r = Ie(e, t);
-	for (let i of Fe) {
-		let a = e.coordinationSpace?.[i];
-		if (a) {
-			if (!n[i]) {
-				let r = /* @__PURE__ */ new Map();
+	let i = t.coordinationSpace, a = Ie(e, t);
+	for (let o of Fe) {
+		let s = e.coordinationSpace?.[o];
+		if (s) {
+			if (!i[o]) {
+				let n = /* @__PURE__ */ new Map();
 				for (let t of e.layout) {
-					let e = t.coordinationScopes?.[i];
-					typeof e == "string" && !r.has(t.component) && r.set(t.component, e);
+					let e = t.coordinationScopes?.[o];
+					typeof e == "string" && !n.has(t.component) && n.set(t.component, e);
 				}
 				for (let e of t.layout) {
-					let t = r.get(e.component);
+					let t = n.get(e.component);
 					t && (e.coordinationScopes = {
 						...e.coordinationScopes,
-						[i]: t
+						[o]: t
 					});
 				}
-				n[i] = {};
+				i[o] = {};
 			}
 			for (let e of t.layout) {
-				let t = e.coordinationScopes?.[i];
-				if (typeof t != "string" || a[t] == null) continue;
-				let o = a[t];
-				i === "obsSetSelection" && (o = o.filter((e) => r.has(e[0])), !o.length && a[t].length) || (n[i][t] = o);
+				let t = e.coordinationScopes?.[o];
+				if (typeof t != "string" || s[t] == null) continue;
+				let c = s[t];
+				o === "obsSetSelection" && (c = Le(c.filter((e) => a.has(e[0])), n, r), !c.length && s[t].length) || (i[o][t] = c);
 			}
 		}
 	}
 }
-function Re({ title: e, current: t, samples: n, busy: r, onSwitch: i }) {
+function ze({ title: e, current: t, samples: n, busy: r, onSwitch: i }) {
 	let a = x.useRef(null);
 	return a.current || (a.current = document.createElement("span"), a.current.className = "gateway-sample-switch"), x.useEffect(() => {
 		let t = document.getElementById("root"), n = () => {
@@ -19320,7 +19330,7 @@ function Re({ title: e, current: t, samples: n, busy: r, onSwitch: i }) {
 		value: e.config
 	}, e.label))), a.current);
 }
-function ze({ initial: e }) {
+function Be({ initial: e }) {
 	let [t, n] = x.useState({
 		...e,
 		validate: !0
@@ -19351,19 +19361,19 @@ function ze({ initial: e }) {
 	}
 	async function _(e) {
 		if (a) return;
-		let t = new URL(e, new URL(p, window.location.origin)), r = t.origin === window.location.origin ? t.pathname : t.href;
+		let r = new URL(e, new URL(p, window.location.origin)), s = r.origin === window.location.origin ? r.pathname : r.href;
 		o(!0);
 		try {
-			let e = await Ne(r);
-			Le(l.current, e.config), u.current += 1, e.config.uid = `sample-${u.current}`, Pe(e.options), c.current = null, l.current = null, i(0);
-			let t = new URLSearchParams(window.location.search);
-			t.set("config", r), window.history.replaceState(null, "", `?${t}`), n({
+			let e = await Ne(s);
+			Re(l.current, e.config, t.options?.presentSets, e.options.presentSets), u.current += 1, e.config.uid = `sample-${u.current}`, Pe(e.options), c.current = null, l.current = null, i(0);
+			let r = new URLSearchParams(window.location.search);
+			r.set("config", s), window.history.replaceState(null, "", `?${r}`), n({
 				...e,
-				url: r,
+				url: s,
 				validate: !0
 			});
 		} catch (e) {
-			console.error(`Sample switch failed for ${r}`, e);
+			console.error(`Sample switch failed for ${s}`, e);
 		} finally {
 			o(!1);
 		}
@@ -19381,7 +19391,7 @@ function ze({ initial: e }) {
 		pluginViewTypes: be,
 		theme: "light",
 		height: window.innerHeight
-	}), b && y.length > 1 && f.switchTitle && x.createElement(Re, {
+	}), b && y.length > 1 && f.switchTitle && x.createElement(ze, {
 		title: f.switchTitle,
 		current: b.config,
 		samples: y,
@@ -19394,14 +19404,14 @@ function ze({ initial: e }) {
 		onClick: g
 	}, r === 1 ? "Restore closed panel" : `Restore ${r} closed panels`));
 }
-async function Be() {
+async function Ve() {
 	if (!xe) {
 		Ce("No config specified. Use ?config=<url>.");
 		return;
 	}
 	try {
 		let { config: e, options: t } = await Ne(xe);
-		Pe(t), Se.render(x.createElement(ze, { initial: {
+		Pe(t), Se.render(x.createElement(Be, { initial: {
 			config: e,
 			options: t,
 			url: xe
@@ -19410,5 +19420,5 @@ async function Be() {
 		Ce(`Failed to load config from ${xe}: ${e}`);
 	}
 }
-Be();
+Ve();
 //#endregion
