@@ -1,6 +1,6 @@
-import { $a as e, $t as t, A as n, Aa as r, C as i, Cr as a, E as o, Er as s, Fn as c, Fr as l, Ft as u, G as d, Gn as f, Hi as p, Hn as m, In as h, Kn as g, Ln as ee, Mr as _, Or as te, Pr as ne, Qn as v, Sr as re, St as ie, U as y, Un as b, Ur as x, V as ae, Vn as oe, Wr as S, Xi as C, _n as w, a as se, ar as T, br as ce, ca as le, eo as E, er as ue, fn as de, fr as D, gn as fe, gr as pe, ha as me, hr as he, in as ge, ir as _e, j as ve, jn as ye, ka as O, kn as be, mn as xe, no as k, oa as Se, pn as Ce, pr as A, qt as j, rr as M, sn as we, ua as Te, yr as Ee, zr as De } from "./three.core-1aHSpGwp.js";
+import { $n as e, $t as t, A as n, An as r, Br as i, C as a, Cr as o, Dr as s, E as c, Fr as l, Ft as u, G as d, Gr as f, Hn as p, In as m, Ir as h, Kn as g, Ln as _, Ma as v, Mn as ee, Nr as te, Qi as y, Rn as ne, St as re, U as b, Un as ie, V as ae, Wi as oe, Wn as x, Wr as se, _a as ce, _n as le, _r as ue, a as de, ao as S, ar as fe, br as pe, ca as me, fa as he, fn as ge, gn as _e, gr as ve, in as C, ir as w, j as T, ja as E, kr as ye, mn as be, mr as D, no as O, or as k, pn as xe, pr as A, qn as j, qt as M, ro as N, sn as Se, tr as Ce, ua as we, wr as P, xr as Te } from "./three.core-jkO42YB9.js";
 //#region node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
-function N(e, t) {
+function F(e, t) {
 	if (t === 0) return console.warn("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Geometry already defined as triangles."), e;
 	if (t === 2 || t === 1) {
 		let n = e.getIndex();
@@ -14,16 +14,14 @@ function N(e, t) {
 		let r = n.count - 2, i = [];
 		if (t === 2) for (let e = 1; e <= r; e++) i.push(n.getX(0)), i.push(n.getX(e)), i.push(n.getX(e + 1));
 		else for (let e = 0; e < r; e++) e % 2 == 0 ? (i.push(n.getX(e)), i.push(n.getX(e + 1)), i.push(n.getX(e + 2))) : (i.push(n.getX(e + 2)), i.push(n.getX(e + 1)), i.push(n.getX(e)));
-		i.length / 3 !== r && console.error("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Unable to generate correct amount of triangles.");
-		let a = e.clone();
-		return a.setIndex(i), a.clearGroups(), a;
+		return i.length / 3 !== r && console.error("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Unable to generate correct amount of triangles."), e.setIndex(i), e.clearGroups(), e;
 	} else return console.error("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Unknown draw mode:", t), e;
 }
 //#endregion
 //#region node_modules/three/examples/jsm/utils/SkeletonUtils.js
-function Oe(e) {
+function Ee(e) {
 	let t = /* @__PURE__ */ new Map(), n = /* @__PURE__ */ new Map(), r = e.clone();
-	return P(e, r, function(e, r) {
+	return I(e, r, function(e, r) {
 		t.set(r, e), n.set(e, r);
 	}), r.traverse(function(e) {
 		if (!e.isSkinnedMesh) return;
@@ -33,24 +31,28 @@ function Oe(e) {
 		}), r.bind(r.skeleton, r.bindMatrix);
 	}), r;
 }
-function P(e, t, n) {
+function I(e, t, n) {
 	n(e, t);
-	for (let r = 0; r < e.children.length; r++) P(e.children[r], t.children[r], n);
+	for (let r = 0; r < e.children.length; r++) I(e.children[r], t.children[r], n);
 }
 //#endregion
 //#region node_modules/three/examples/jsm/loaders/GLTFLoader.js
-var ke = class extends f {
+var De = class extends g {
 	constructor(e) {
 		super(e), this.dracoLoader = null, this.ktx2Loader = null, this.meshoptDecoder = null, this.pluginCallbacks = [], this.register(function(e) {
+			return new Me(e);
+		}), this.register(function(e) {
+			return new Ne(e);
+		}), this.register(function(e) {
 			return new Pe(e);
 		}), this.register(function(e) {
-			return new Fe(e);
+			return new Ue(e);
 		}), this.register(function(e) {
 			return new We(e);
 		}), this.register(function(e) {
 			return new Ge(e);
 		}), this.register(function(e) {
-			return new Ke(e);
+			return new Ie(e);
 		}), this.register(function(e) {
 			return new Le(e);
 		}), this.register(function(e) {
@@ -58,39 +60,37 @@ var ke = class extends f {
 		}), this.register(function(e) {
 			return new ze(e);
 		}), this.register(function(e) {
+			return new je(e);
+		}), this.register(function(e) {
 			return new Be(e);
 		}), this.register(function(e) {
-			return new Ne(e);
-		}), this.register(function(e) {
-			return new Ve(e);
-		}), this.register(function(e) {
-			return new Ie(e);
-		}), this.register(function(e) {
-			return new Ue(e);
+			return new Fe(e);
 		}), this.register(function(e) {
 			return new He(e);
 		}), this.register(function(e) {
-			return new je(e);
+			return new Ve(e);
 		}), this.register(function(e) {
-			return new L(e, I.EXT_MESHOPT_COMPRESSION);
+			return new ke(e);
 		}), this.register(function(e) {
-			return new L(e, I.KHR_MESHOPT_COMPRESSION);
+			return new z(e, R.EXT_MESHOPT_COMPRESSION);
 		}), this.register(function(e) {
-			return new qe(e);
+			return new z(e, R.KHR_MESHOPT_COMPRESSION);
+		}), this.register(function(e) {
+			return new Ke(e);
 		});
 	}
 	load(e, t, n, r) {
 		let i = this, a;
 		if (this.resourcePath !== "") a = this.resourcePath;
 		else if (this.path !== "") {
-			let t = g.extractUrlBase(e);
-			a = g.resolveURL(t, this.path);
-		} else a = g.extractUrlBase(e);
+			let t = j.extractUrlBase(e);
+			a = j.resolveURL(t, this.path);
+		} else a = j.extractUrlBase(e);
 		this.manager.itemStart(e);
 		let o = function(t) {
 			r ? r(t) : console.error(t), i.manager.itemError(e), i.manager.itemEnd(e);
 		}, s = new u(this.manager);
-		s.setPath(this.path), s.setResponseType("arraybuffer"), s.setRequestHeader(this.requestHeader), s.setWithCredentials(this.withCredentials), s.load(e, function(n) {
+		s.setPriority(this.priority), s.setCache(this.cache), s.setPath(this.path), s.setResponseType("arraybuffer"), s.setRequestHeader(this.requestHeader), s.setWithCredentials(this.withCredentials), s.load(e, function(n) {
 			try {
 				i.parse(n, a, function(n) {
 					t(n), i.manager.itemEnd(e);
@@ -118,14 +118,14 @@ var ke = class extends f {
 	parse(e, t, n, r) {
 		let i, a = {}, o = {}, s = new TextDecoder();
 		if (typeof e == "string") i = JSON.parse(e);
-		else if (e instanceof ArrayBuffer) if (s.decode(new Uint8Array(e, 0, 4)) === R) {
+		else if (e instanceof ArrayBuffer) if (s.decode(new Uint8Array(e, 0, 4)) === B) {
 			try {
-				a[I.KHR_BINARY_GLTF] = new Je(e);
+				a[R.KHR_BINARY_GLTF] = new qe(e);
 			} catch (e) {
 				r && r(e);
 				return;
 			}
-			i = JSON.parse(a[I.KHR_BINARY_GLTF].content);
+			i = JSON.parse(a[R.KHR_BINARY_GLTF].content);
 		} else i = JSON.parse(s.decode(e));
 		else i = e;
 		if (i.asset === void 0 || i.asset.version[0] < 2) {
@@ -135,6 +135,9 @@ var ke = class extends f {
 		let c = new ct(i, {
 			path: t || this.resourcePath || "",
 			crossOrigin: this.crossOrigin,
+			priority: this.priority,
+			cache: this.cache,
+			withCredentials: this.withCredentials,
 			requestHeader: this.requestHeader,
 			manager: this.manager,
 			ktx2Loader: this.ktx2Loader,
@@ -148,17 +151,17 @@ var ke = class extends f {
 		if (i.extensionsUsed) for (let e = 0; e < i.extensionsUsed.length; ++e) {
 			let t = i.extensionsUsed[e], n = i.extensionsRequired || [];
 			switch (t) {
-				case I.KHR_MATERIALS_UNLIT:
-					a[t] = new Me();
+				case R.KHR_MATERIALS_UNLIT:
+					a[t] = new Ae();
 					break;
-				case I.KHR_DRACO_MESH_COMPRESSION:
-					a[t] = new Ye(i, this.dracoLoader);
+				case R.KHR_DRACO_MESH_COMPRESSION:
+					a[t] = new Je(i, this.dracoLoader);
 					break;
-				case I.KHR_TEXTURE_TRANSFORM:
+				case R.KHR_TEXTURE_TRANSFORM:
+					a[t] = new Ye();
+					break;
+				case R.KHR_MESH_QUANTIZATION:
 					a[t] = new Xe();
-					break;
-				case I.KHR_MESH_QUANTIZATION:
-					a[t] = new Ze();
 					break;
 				default: n.indexOf(t) >= 0 && o[t] === void 0 && console.warn("THREE.GLTFLoader: Unknown extension \"" + t + "\".");
 			}
@@ -172,7 +175,7 @@ var ke = class extends f {
 		});
 	}
 };
-function Ae() {
+function Oe() {
 	let e = {};
 	return {
 		get: function(t) {
@@ -189,15 +192,16 @@ function Ae() {
 		}
 	};
 }
-function F(e, t, n) {
+function L(e, t, n) {
 	let r = e.json.materials[t];
 	return r.extensions && r.extensions[n] ? r.extensions[n] : null;
 }
-var I = {
+var R = {
 	KHR_BINARY_GLTF: "KHR_binary_glTF",
 	KHR_DRACO_MESH_COMPRESSION: "KHR_draco_mesh_compression",
 	KHR_LIGHTS_PUNCTUAL: "KHR_lights_punctual",
 	KHR_MATERIALS_CLEARCOAT: "KHR_materials_clearcoat",
+	KHR_MATERIALS_DIFFUSE_ROUGHNESS: "KHR_materials_diffuse_roughness",
 	KHR_MATERIALS_DISPERSION: "KHR_materials_dispersion",
 	KHR_MATERIALS_IOR: "KHR_materials_ior",
 	KHR_MATERIALS_SHEEN: "KHR_materials_sheen",
@@ -217,9 +221,9 @@ var I = {
 	EXT_MESHOPT_COMPRESSION: "EXT_meshopt_compression",
 	KHR_MESHOPT_COMPRESSION: "KHR_meshopt_compression",
 	EXT_MESH_GPU_INSTANCING: "EXT_mesh_gpu_instancing"
-}, je = class {
+}, ke = class {
 	constructor(e) {
-		this.parser = e, this.name = I.KHR_LIGHTS_PUNCTUAL, this.cache = {
+		this.parser = e, this.name = R.KHR_LIGHTS_PUNCTUAL, this.cache = {
 			refs: {},
 			uses: {}
 		};
@@ -234,22 +238,22 @@ var I = {
 	_loadLight(e) {
 		let t = this.parser, n = "light:" + e, r = t.cache.get(n);
 		if (r) return r;
-		let i = t.json, a = ((i.extensions && i.extensions[this.name] || {}).lights || [])[e], o, s = new y(16777215);
-		a.color !== void 0 && s.setRGB(a.color[0], a.color[1], a.color[2], b);
+		let i = t.json, a = ((i.extensions && i.extensions[this.name] || {}).lights || [])[e], o, s = new b(16777215);
+		a.color !== void 0 && s.setRGB(a.color[0], a.color[1], a.color[2], x);
 		let c = a.range === void 0 ? 0 : a.range;
 		switch (a.type) {
 			case "directional":
-				o = new ie(s), o.target.position.set(0, 0, -1), o.add(o.target);
+				o = new re(s), o.target.position.set(0, 0, -1), o.add(o.target);
 				break;
 			case "point":
-				o = new _(s), o.distance = c;
+				o = new te(s), o.distance = c;
 				break;
 			case "spot":
-				o = new me(s), o.distance = c, a.spot = a.spot || {}, a.spot.innerConeAngle = a.spot.innerConeAngle === void 0 ? 0 : a.spot.innerConeAngle, a.spot.outerConeAngle = a.spot.outerConeAngle === void 0 ? Math.PI / 4 : a.spot.outerConeAngle, o.angle = a.spot.outerConeAngle, o.penumbra = 1 - a.spot.innerConeAngle / a.spot.outerConeAngle, o.target.position.set(0, 0, -1), o.add(o.target);
+				o = new ce(s), o.distance = c, a.spot = a.spot || {}, a.spot.innerConeAngle = a.spot.innerConeAngle === void 0 ? 0 : a.spot.innerConeAngle, a.spot.outerConeAngle = a.spot.outerConeAngle === void 0 ? Math.PI / 4 : a.spot.outerConeAngle, o.angle = a.spot.outerConeAngle, o.penumbra = 1 - a.spot.innerConeAngle / a.spot.outerConeAngle, o.target.position.set(0, 0, -1), o.add(o.target);
 				break;
 			default: throw Error("THREE.GLTFLoader: Unexpected light type: " + a.type);
 		}
-		return o.position.set(0, 0, 0), X(o, a), a.intensity !== void 0 && (o.intensity = a.intensity), o.name = t.createUniqueName(a.name || "light_" + e), r = Promise.resolve(o), t.cache.add(n, r), r;
+		return o.position.set(0, 0, 0), Z(o, a), a.intensity !== void 0 && (o.intensity = a.intensity), o.name = t.createUniqueName(a.name || "light_" + e), r = Promise.resolve(o), t.cache.add(n, r), r;
 	}
 	getDependency(e, t) {
 		if (e === "light") return this._loadLight(t);
@@ -260,114 +264,127 @@ var I = {
 			return n._getNodeRef(t.cache, i, e);
 		});
 	}
-}, Me = class {
+}, Ae = class {
 	constructor() {
-		this.name = I.KHR_MATERIALS_UNLIT;
+		this.name = R.KHR_MATERIALS_UNLIT;
 	}
 	getMaterialType() {
-		return T;
+		return k;
 	}
 	extendParams(e, t, n) {
 		let r = [];
-		e.color = new y(1, 1, 1), e.opacity = 1;
+		e.color = new b(1, 1, 1), e.opacity = 1;
 		let i = t.pbrMetallicRoughness;
 		if (i) {
 			if (Array.isArray(i.baseColorFactor)) {
 				let t = i.baseColorFactor;
-				e.color.setRGB(t[0], t[1], t[2], b), e.opacity = t[3];
+				e.color.setRGB(t[0], t[1], t[2], x), e.opacity = t[3];
 			}
-			i.baseColorTexture !== void 0 && r.push(n.assignTexture(e, "map", i.baseColorTexture, C));
+			i.baseColorTexture !== void 0 && r.push(n.assignTexture(e, "map", i.baseColorTexture, y));
+		}
+		return Promise.all(r);
+	}
+}, je = class {
+	constructor(e) {
+		this.parser = e, this.name = R.KHR_MATERIALS_EMISSIVE_STRENGTH;
+	}
+	extendMaterialParams(e, t) {
+		let n = L(this.parser, e, this.name);
+		return n === null || n.emissiveStrength !== void 0 && (t.emissiveIntensity = n.emissiveStrength), Promise.resolve();
+	}
+}, Me = class {
+	constructor(e) {
+		this.parser = e, this.name = R.KHR_MATERIALS_CLEARCOAT;
+	}
+	getMaterialType(e) {
+		return L(this.parser, e, this.name) === null ? null : A;
+	}
+	extendMaterialParams(e, t) {
+		let n = L(this.parser, e, this.name);
+		if (n === null) return Promise.resolve();
+		let r = [];
+		if (n.clearcoatFactor !== void 0 && (t.clearcoat = n.clearcoatFactor), n.clearcoatTexture !== void 0 && r.push(this.parser.assignTexture(t, "clearcoatMap", n.clearcoatTexture)), n.clearcoatRoughnessFactor !== void 0 && (t.clearcoatRoughness = n.clearcoatRoughnessFactor), n.clearcoatRoughnessTexture !== void 0 && r.push(this.parser.assignTexture(t, "clearcoatRoughnessMap", n.clearcoatRoughnessTexture)), n.clearcoatNormalTexture !== void 0 && (r.push(this.parser.assignTexture(t, "clearcoatNormalMap", n.clearcoatNormalTexture)), n.clearcoatNormalTexture.scale !== void 0)) {
+			let e = n.clearcoatNormalTexture.scale;
+			t.clearcoatNormalScale = new O(e, e);
 		}
 		return Promise.all(r);
 	}
 }, Ne = class {
 	constructor(e) {
-		this.parser = e, this.name = I.KHR_MATERIALS_EMISSIVE_STRENGTH;
+		this.parser = e, this.name = R.KHR_MATERIALS_DIFFUSE_ROUGHNESS;
+	}
+	getMaterialType(e) {
+		return L(this.parser, e, this.name) === null ? null : A;
 	}
 	extendMaterialParams(e, t) {
-		let n = F(this.parser, e, this.name);
-		return n === null || n.emissiveStrength !== void 0 && (t.emissiveIntensity = n.emissiveStrength), Promise.resolve();
+		let n = L(this.parser, e, this.name);
+		if (n === null) return Promise.resolve();
+		let r = [];
+		return t.diffuseRoughness = n.diffuseRoughnessFactor === void 0 ? 0 : n.diffuseRoughnessFactor, n.diffuseRoughnessTexture !== void 0 && r.push(this.parser.assignTexture(t, "diffuseRoughnessMap", n.diffuseRoughnessTexture)), Promise.all(r);
 	}
 }, Pe = class {
 	constructor(e) {
-		this.parser = e, this.name = I.KHR_MATERIALS_CLEARCOAT;
+		this.parser = e, this.name = R.KHR_MATERIALS_DISPERSION;
 	}
 	getMaterialType(e) {
-		return F(this.parser, e, this.name) === null ? null : D;
+		return L(this.parser, e, this.name) === null ? null : A;
 	}
-	extendMaterialParams(t, n) {
-		let r = F(this.parser, t, this.name);
-		if (r === null) return Promise.resolve();
-		let i = [];
-		if (r.clearcoatFactor !== void 0 && (n.clearcoat = r.clearcoatFactor), r.clearcoatTexture !== void 0 && i.push(this.parser.assignTexture(n, "clearcoatMap", r.clearcoatTexture)), r.clearcoatRoughnessFactor !== void 0 && (n.clearcoatRoughness = r.clearcoatRoughnessFactor), r.clearcoatRoughnessTexture !== void 0 && i.push(this.parser.assignTexture(n, "clearcoatRoughnessMap", r.clearcoatRoughnessTexture)), r.clearcoatNormalTexture !== void 0 && (i.push(this.parser.assignTexture(n, "clearcoatNormalMap", r.clearcoatNormalTexture)), r.clearcoatNormalTexture.scale !== void 0)) {
-			let t = r.clearcoatNormalTexture.scale;
-			n.clearcoatNormalScale = new e(t, t);
-		}
-		return Promise.all(i);
+	extendMaterialParams(e, t) {
+		let n = L(this.parser, e, this.name);
+		return n === null || (t.dispersion = n.dispersion === void 0 ? 0 : n.dispersion), Promise.resolve();
 	}
 }, Fe = class {
 	constructor(e) {
-		this.parser = e, this.name = I.KHR_MATERIALS_DISPERSION;
+		this.parser = e, this.name = R.KHR_MATERIALS_IRIDESCENCE;
 	}
 	getMaterialType(e) {
-		return F(this.parser, e, this.name) === null ? null : D;
+		return L(this.parser, e, this.name) === null ? null : A;
 	}
 	extendMaterialParams(e, t) {
-		let n = F(this.parser, e, this.name);
-		return n === null || (t.dispersion = n.dispersion === void 0 ? 0 : n.dispersion), Promise.resolve();
+		let n = L(this.parser, e, this.name);
+		if (n === null) return Promise.resolve();
+		let r = [];
+		return n.iridescenceFactor !== void 0 && (t.iridescence = n.iridescenceFactor), n.iridescenceTexture !== void 0 && r.push(this.parser.assignTexture(t, "iridescenceMap", n.iridescenceTexture)), n.iridescenceIor !== void 0 && (t.iridescenceIOR = n.iridescenceIor), n.iridescenceThicknessMinimum !== void 0 && (t.iridescenceThicknessMinimum = n.iridescenceThicknessMinimum), n.iridescenceThicknessMaximum !== void 0 && (t.iridescenceThicknessMaximum = n.iridescenceThicknessMaximum), n.iridescenceThicknessTexture !== void 0 && r.push(this.parser.assignTexture(t, "iridescenceThicknessMap", n.iridescenceThicknessTexture)), Promise.all(r);
 	}
 }, Ie = class {
 	constructor(e) {
-		this.parser = e, this.name = I.KHR_MATERIALS_IRIDESCENCE;
+		this.parser = e, this.name = R.KHR_MATERIALS_SHEEN;
 	}
 	getMaterialType(e) {
-		return F(this.parser, e, this.name) === null ? null : D;
+		return L(this.parser, e, this.name) === null ? null : A;
 	}
 	extendMaterialParams(e, t) {
-		let n = F(this.parser, e, this.name);
+		let n = L(this.parser, e, this.name);
 		if (n === null) return Promise.resolve();
 		let r = [];
-		return n.iridescenceFactor !== void 0 && (t.iridescence = n.iridescenceFactor), n.iridescenceTexture !== void 0 && r.push(this.parser.assignTexture(t, "iridescenceMap", n.iridescenceTexture)), n.iridescenceIor !== void 0 && (t.iridescenceIOR = n.iridescenceIor), t.iridescenceThicknessRange === void 0 && (t.iridescenceThicknessRange = [100, 400]), n.iridescenceThicknessMinimum !== void 0 && (t.iridescenceThicknessRange[0] = n.iridescenceThicknessMinimum), n.iridescenceThicknessMaximum !== void 0 && (t.iridescenceThicknessRange[1] = n.iridescenceThicknessMaximum), n.iridescenceThicknessTexture !== void 0 && r.push(this.parser.assignTexture(t, "iridescenceThicknessMap", n.iridescenceThicknessTexture)), Promise.all(r);
+		if (t.sheenColor = new b(0, 0, 0), t.sheenRoughness = 0, t.sheen = 1, n.sheenColorFactor !== void 0) {
+			let e = n.sheenColorFactor;
+			t.sheenColor.setRGB(e[0], e[1], e[2], x);
+		}
+		return n.sheenRoughnessFactor !== void 0 && (t.sheenRoughness = n.sheenRoughnessFactor), n.sheenColorTexture !== void 0 && r.push(this.parser.assignTexture(t, "sheenColorMap", n.sheenColorTexture, y)), n.sheenRoughnessTexture !== void 0 && r.push(this.parser.assignTexture(t, "sheenRoughnessMap", n.sheenRoughnessTexture)), Promise.all(r);
 	}
 }, Le = class {
 	constructor(e) {
-		this.parser = e, this.name = I.KHR_MATERIALS_SHEEN;
+		this.parser = e, this.name = R.KHR_MATERIALS_TRANSMISSION;
 	}
 	getMaterialType(e) {
-		return F(this.parser, e, this.name) === null ? null : D;
+		return L(this.parser, e, this.name) === null ? null : A;
 	}
 	extendMaterialParams(e, t) {
-		let n = F(this.parser, e, this.name);
-		if (n === null) return Promise.resolve();
-		let r = [];
-		if (t.sheenColor = new y(0, 0, 0), t.sheenRoughness = 0, t.sheen = 1, n.sheenColorFactor !== void 0) {
-			let e = n.sheenColorFactor;
-			t.sheenColor.setRGB(e[0], e[1], e[2], b);
-		}
-		return n.sheenRoughnessFactor !== void 0 && (t.sheenRoughness = n.sheenRoughnessFactor), n.sheenColorTexture !== void 0 && r.push(this.parser.assignTexture(t, "sheenColorMap", n.sheenColorTexture, C)), n.sheenRoughnessTexture !== void 0 && r.push(this.parser.assignTexture(t, "sheenRoughnessMap", n.sheenRoughnessTexture)), Promise.all(r);
-	}
-}, Re = class {
-	constructor(e) {
-		this.parser = e, this.name = I.KHR_MATERIALS_TRANSMISSION;
-	}
-	getMaterialType(e) {
-		return F(this.parser, e, this.name) === null ? null : D;
-	}
-	extendMaterialParams(e, t) {
-		let n = F(this.parser, e, this.name);
+		let n = L(this.parser, e, this.name);
 		if (n === null) return Promise.resolve();
 		let r = [];
 		return n.transmissionFactor !== void 0 && (t.transmission = n.transmissionFactor), n.transmissionTexture !== void 0 && r.push(this.parser.assignTexture(t, "transmissionMap", n.transmissionTexture)), Promise.all(r);
 	}
-}, ze = class {
+}, Re = class {
 	constructor(e) {
-		this.parser = e, this.name = I.KHR_MATERIALS_VOLUME;
+		this.parser = e, this.name = R.KHR_MATERIALS_VOLUME;
 	}
 	getMaterialType(e) {
-		return F(this.parser, e, this.name) === null ? null : D;
+		return L(this.parser, e, this.name) === null ? null : A;
 	}
 	extendMaterialParams(e, t) {
-		let n = F(this.parser, e, this.name);
+		let n = L(this.parser, e, this.name);
 		if (n === null) return Promise.resolve();
 		let r = [];
 		t.thickness = n.thicknessFactor === void 0 ? 0 : n.thicknessFactor, n.thicknessTexture !== void 0 && r.push(this.parser.assignTexture(t, "thicknessMap", n.thicknessTexture)), t.attenuationDistance = n.attenuationDistance || Infinity;
@@ -376,28 +393,28 @@ var I = {
 			1,
 			1
 		];
-		return t.attenuationColor = new y().setRGB(i[0], i[1], i[2], b), Promise.all(r);
+		return t.attenuationColor = new b().setRGB(i[0], i[1], i[2], x), Promise.all(r);
+	}
+}, ze = class {
+	constructor(e) {
+		this.parser = e, this.name = R.KHR_MATERIALS_IOR;
+	}
+	getMaterialType(e) {
+		return L(this.parser, e, this.name) === null ? null : A;
+	}
+	extendMaterialParams(e, t) {
+		let n = L(this.parser, e, this.name);
+		return n === null ? Promise.resolve() : (t.ior = n.ior === void 0 ? 1.5 : n.ior, t.ior === 0 && (t.ior = 1e3), Promise.resolve());
 	}
 }, Be = class {
 	constructor(e) {
-		this.parser = e, this.name = I.KHR_MATERIALS_IOR;
+		this.parser = e, this.name = R.KHR_MATERIALS_SPECULAR;
 	}
 	getMaterialType(e) {
-		return F(this.parser, e, this.name) === null ? null : D;
+		return L(this.parser, e, this.name) === null ? null : A;
 	}
 	extendMaterialParams(e, t) {
-		let n = F(this.parser, e, this.name);
-		return n === null ? Promise.resolve() : (t.ior = n.ior === void 0 ? 1.5 : n.ior, t.ior === 0 && (t.ior = 1e3), Promise.resolve());
-	}
-}, Ve = class {
-	constructor(e) {
-		this.parser = e, this.name = I.KHR_MATERIALS_SPECULAR;
-	}
-	getMaterialType(e) {
-		return F(this.parser, e, this.name) === null ? null : D;
-	}
-	extendMaterialParams(e, t) {
-		let n = F(this.parser, e, this.name);
+		let n = L(this.parser, e, this.name);
 		if (n === null) return Promise.resolve();
 		let r = [];
 		t.specularIntensity = n.specularFactor === void 0 ? 1 : n.specularFactor, n.specularTexture !== void 0 && r.push(this.parser.assignTexture(t, "specularIntensityMap", n.specularTexture));
@@ -406,37 +423,37 @@ var I = {
 			1,
 			1
 		];
-		return t.specularColor = new y().setRGB(i[0], i[1], i[2], b), n.specularColorTexture !== void 0 && r.push(this.parser.assignTexture(t, "specularColorMap", n.specularColorTexture, C)), Promise.all(r);
+		return t.specularColor = new b().setRGB(i[0], i[1], i[2], x), n.specularColorTexture !== void 0 && r.push(this.parser.assignTexture(t, "specularColorMap", n.specularColorTexture, y)), Promise.all(r);
 	}
-}, He = class {
+}, Ve = class {
 	constructor(e) {
-		this.parser = e, this.name = I.EXT_MATERIALS_BUMP;
+		this.parser = e, this.name = R.EXT_MATERIALS_BUMP;
 	}
 	getMaterialType(e) {
-		return F(this.parser, e, this.name) === null ? null : D;
+		return L(this.parser, e, this.name) === null ? null : A;
 	}
 	extendMaterialParams(e, t) {
-		let n = F(this.parser, e, this.name);
+		let n = L(this.parser, e, this.name);
 		if (n === null) return Promise.resolve();
 		let r = [];
 		return t.bumpScale = n.bumpFactor === void 0 ? 1 : n.bumpFactor, n.bumpTexture !== void 0 && r.push(this.parser.assignTexture(t, "bumpMap", n.bumpTexture)), Promise.all(r);
 	}
-}, Ue = class {
+}, He = class {
 	constructor(e) {
-		this.parser = e, this.name = I.KHR_MATERIALS_ANISOTROPY;
+		this.parser = e, this.name = R.KHR_MATERIALS_ANISOTROPY;
 	}
 	getMaterialType(e) {
-		return F(this.parser, e, this.name) === null ? null : D;
+		return L(this.parser, e, this.name) === null ? null : A;
 	}
 	extendMaterialParams(e, t) {
-		let n = F(this.parser, e, this.name);
+		let n = L(this.parser, e, this.name);
 		if (n === null) return Promise.resolve();
 		let r = [];
 		return n.anisotropyStrength !== void 0 && (t.anisotropy = n.anisotropyStrength), n.anisotropyRotation !== void 0 && (t.anisotropyRotation = n.anisotropyRotation), n.anisotropyTexture !== void 0 && r.push(this.parser.assignTexture(t, "anisotropyMap", n.anisotropyTexture)), Promise.all(r);
 	}
-}, We = class {
+}, Ue = class {
 	constructor(e) {
-		this.parser = e, this.name = I.KHR_TEXTURE_BASISU;
+		this.parser = e, this.name = R.KHR_TEXTURE_BASISU;
 	}
 	loadTexture(e) {
 		let t = this.parser, n = t.json, r = n.textures[e];
@@ -448,9 +465,23 @@ var I = {
 		}
 		return t.loadTextureImage(e, i.source, a);
 	}
+}, We = class {
+	constructor(e) {
+		this.parser = e, this.name = R.EXT_TEXTURE_WEBP;
+	}
+	loadTexture(e) {
+		let t = this.name, n = this.parser, r = n.json, i = r.textures[e];
+		if (!i.extensions || !i.extensions[t]) return null;
+		let a = i.extensions[t], o = r.images[a.source], s = n.textureLoader;
+		if (o.uri) {
+			let e = n.options.manager.getHandler(o.uri);
+			e !== null && (s = e);
+		}
+		return n.loadTextureImage(e, a.source, s);
+	}
 }, Ge = class {
 	constructor(e) {
-		this.parser = e, this.name = I.EXT_TEXTURE_WEBP;
+		this.parser = e, this.name = R.EXT_TEXTURE_AVIF;
 	}
 	loadTexture(e) {
 		let t = this.name, n = this.parser, r = n.json, i = r.textures[e];
@@ -462,21 +493,7 @@ var I = {
 		}
 		return n.loadTextureImage(e, a.source, s);
 	}
-}, Ke = class {
-	constructor(e) {
-		this.parser = e, this.name = I.EXT_TEXTURE_AVIF;
-	}
-	loadTexture(e) {
-		let t = this.name, n = this.parser, r = n.json, i = r.textures[e];
-		if (!i.extensions || !i.extensions[t]) return null;
-		let a = i.extensions[t], o = r.images[a.source], s = n.textureLoader;
-		if (o.uri) {
-			let e = n.options.manager.getHandler(o.uri);
-			e !== null && (s = e);
-		}
-		return n.loadTextureImage(e, a.source, s);
-	}
-}, L = class {
+}, z = class {
 	constructor(e, t) {
 		this.name = t, this.parser = e;
 	}
@@ -499,76 +516,89 @@ var I = {
 			});
 		} else return null;
 	}
-}, qe = class {
+}, Ke = class {
 	constructor(e) {
-		this.name = I.EXT_MESH_GPU_INSTANCING, this.parser = e;
+		this.name = R.EXT_MESH_GPU_INSTANCING, this.parser = e;
 	}
 	createNodeMesh(e) {
 		let t = this.parser.json, n = t.nodes[e];
 		if (!n.extensions || !n.extensions[this.name] || n.mesh === void 0) return null;
 		let r = t.meshes[n.mesh];
-		for (let e of r.primitives) if (e.mode !== H.TRIANGLES && e.mode !== H.TRIANGLE_STRIP && e.mode !== H.TRIANGLE_FAN && e.mode !== void 0) return null;
-		let i = n.extensions[this.name].attributes, o = [], s = {};
-		for (let e in i) o.push(this.parser.getDependency("accessor", i[e]).then((t) => (s[e] = t, s[e])));
-		return o.length < 1 ? null : (o.push(this.parser.createNodeMesh(e)), Promise.all(o).then((e) => {
+		for (let e of r.primitives) if (e.mode !== W.TRIANGLES && e.mode !== W.TRIANGLE_STRIP && e.mode !== W.TRIANGLE_FAN && e.mode !== void 0) return null;
+		let i = n.extensions[this.name].attributes, a = [], o = {};
+		for (let e in i) a.push(this.parser.getDependency("accessor", i[e]).then((t) => (o[e] = t, o[e])));
+		return a.length < 1 ? null : (a.push(this.parser.createNodeMesh(e)), Promise.all(a).then((e) => {
 			let t = e.pop(), n = t.isGroup ? t.children : [t], r = e[0].count, i = [];
 			for (let e of n) {
-				let t = new M(), n = new E(), o = new x(), c = new E(1, 1, 1), l = new we(e.geometry, e.material, r);
-				for (let e = 0; e < r; e++) s.TRANSLATION && n.fromBufferAttribute(s.TRANSLATION, e), s.ROTATION && o.fromBufferAttribute(s.ROTATION, e), s.SCALE && c.fromBufferAttribute(s.SCALE, e), l.setMatrixAt(e, t.compose(n, o, c));
-				for (let t in s) if (t === "_COLOR_0") {
-					let e = s[t];
-					l.instanceColor = new ge(e.array, e.itemSize, e.normalized);
-				} else t !== "TRANSLATION" && t !== "ROTATION" && t !== "SCALE" && e.geometry.setAttribute(t, s[t]);
-				a.prototype.copy.call(l, e), this.parser.assignFinalMaterial(l), i.push(l);
+				let t = new w(), n = new N(), a = new se(), s = new N(1, 1, 1), c = new Se(e.geometry, e.material, r);
+				for (let e = 0; e < r; e++) o.TRANSLATION && n.fromBufferAttribute(o.TRANSLATION, e), o.ROTATION && a.fromBufferAttribute(o.ROTATION, e), o.SCALE && s.fromBufferAttribute(o.SCALE, e), c.setMatrixAt(e, t.compose(n, a, s));
+				let l = null;
+				for (let e in o) if (e === "_COLOR_0") {
+					let t = o[e];
+					c.instanceColor = new C(t.array, t.itemSize, t.normalized);
+				} else if (e !== "TRANSLATION" && e !== "ROTATION" && e !== "SCALE") {
+					if (l === null) {
+						let e = c.geometry;
+						l = new T(), l.name = e.name;
+						for (let t in e.attributes) l.setAttribute(t, e.attributes[t]);
+						for (let t in e.morphAttributes) l.morphAttributes[t] = e.morphAttributes[t];
+						e.index !== null && l.setIndex(e.index), l.morphTargetsRelative = e.morphTargetsRelative;
+						for (let t of e.groups) l.addGroup(t.start, t.count, t.materialIndex);
+						e.boundingBox !== null && (l.boundingBox = e.boundingBox.clone()), e.boundingSphere !== null && (l.boundingSphere = e.boundingSphere.clone()), l.drawRange.start = e.drawRange.start, l.drawRange.count = e.drawRange.count, l.userData = Object.assign({}, e.userData), c.geometry = l;
+					}
+					let t = o[e];
+					l.setAttribute(e, new C(t.array, t.itemSize, t.normalized));
+				}
+				P.prototype.copy.call(c, e), this.parser.assignFinalMaterial(c), i.push(c);
 			}
 			return t.isGroup ? (t.clear(), t.add(...i), t) : i[0];
 		}));
 	}
-}, R = "glTF", z = 12, B = {
+}, B = "glTF", V = 12, H = {
 	JSON: 1313821514,
 	BIN: 5130562
-}, Je = class {
+}, qe = class {
 	constructor(e) {
-		this.name = I.KHR_BINARY_GLTF, this.content = null, this.body = null;
-		let t = new DataView(e, 0, z), n = new TextDecoder();
+		this.name = R.KHR_BINARY_GLTF, this.content = null, this.body = null;
+		let t = new DataView(e, 0, V), n = new TextDecoder();
 		if (this.header = {
 			magic: n.decode(new Uint8Array(e.slice(0, 4))),
 			version: t.getUint32(4, !0),
 			length: t.getUint32(8, !0)
-		}, this.header.magic !== R) throw Error("THREE.GLTFLoader: Unsupported glTF-Binary header.");
+		}, this.header.magic !== B) throw Error("THREE.GLTFLoader: Unsupported glTF-Binary header.");
 		if (this.header.version < 2) throw Error("THREE.GLTFLoader: Legacy binary file detected.");
-		let r = this.header.length - z, i = new DataView(e, z), a = 0;
+		let r = this.header.length - V, i = new DataView(e, V), a = 0;
 		for (; a < r;) {
 			let t = i.getUint32(a, !0);
 			a += 4;
 			let r = i.getUint32(a, !0);
-			if (a += 4, r === B.JSON) {
-				let r = new Uint8Array(e, z + a, t);
+			if (a += 4, r === H.JSON) {
+				let r = new Uint8Array(e, V + a, t);
 				this.content = n.decode(r);
-			} else if (r === B.BIN) {
-				let n = z + a;
+			} else if (r === H.BIN) {
+				let n = V + a;
 				this.body = e.slice(n, n + t);
 			}
 			a += t;
 		}
 		if (this.content === null) throw Error("THREE.GLTFLoader: JSON content not found.");
 	}
-}, Ye = class {
+}, Je = class {
 	constructor(e, t) {
 		if (!t) throw Error("THREE.GLTFLoader: No DRACOLoader instance provided.");
-		this.name = I.KHR_DRACO_MESH_COMPRESSION, this.json = e, this.dracoLoader = t, this.dracoLoader.preload();
+		this.name = R.KHR_DRACO_MESH_COMPRESSION, this.json = e, this.dracoLoader = t, this.dracoLoader.preload();
 	}
 	decodePrimitive(e, t) {
 		let n = this.json, r = this.dracoLoader, i = e.extensions[this.name].bufferView, a = e.extensions[this.name].attributes, o = {}, s = {}, c = {};
 		for (let e in a) {
-			let t = K[e] || e.toLowerCase();
+			let t = q[e] || e.toLowerCase();
 			o[t] = a[e];
 		}
 		for (let t in e.attributes) {
-			let r = K[t] || t.toLowerCase();
+			let r = q[t] || t.toLowerCase();
 			if (a[t] !== void 0) {
 				let i = n.accessors[e.attributes[t]];
-				c[r] = U[i.componentType].name, s[r] = i.normalized === !0;
+				c[r] = G[i.componentType].name, s[r] = i.normalized === !0;
 			}
 		}
 		return t.getDependency("bufferView", i).then(function(e) {
@@ -579,22 +609,27 @@ var I = {
 						r !== void 0 && (n.normalized = r);
 					}
 					t(e);
-				}, o, c, b, n);
+				}, o, c, x, n);
 			});
 		});
 	}
-}, Xe = class {
+}, Ye = class {
 	constructor() {
-		this.name = I.KHR_TEXTURE_TRANSFORM;
+		this.name = R.KHR_TEXTURE_TRANSFORM;
 	}
 	extendTexture(e, t) {
-		return (t.texCoord === void 0 || t.texCoord === e.channel) && t.offset === void 0 && t.rotation === void 0 && t.scale === void 0 ? e : (e = e.clone(), t.texCoord !== void 0 && (e.channel = t.texCoord), t.offset !== void 0 && e.offset.fromArray(t.offset), t.rotation !== void 0 && (e.rotation = t.rotation), t.scale !== void 0 && e.repeat.fromArray(t.scale), e.needsUpdate = !0, e);
+		if ((t.texCoord === void 0 || t.texCoord === e.channel) && t.offset === void 0 && t.rotation === void 0 && t.scale === void 0) return e;
+		if (e = e.clone(), t.texCoord !== void 0 && (e.channel = t.texCoord), t.offset !== void 0 && e.offset.fromArray(t.offset), t.rotation !== void 0 && (e.rotation = t.rotation), t.scale !== void 0 && e.repeat.fromArray(t.scale), t.rotation !== void 0) {
+			let t = Math.cos(e.rotation), n = Math.sin(e.rotation);
+			e.matrix.set(e.repeat.x * t, e.repeat.y * n, e.offset.x, -e.repeat.x * n, e.repeat.y * t, e.offset.y, 0, 0, 1), e.matrixAutoUpdate = !1;
+		}
+		return e.needsUpdate = !0, e;
 	}
-}, Ze = class {
+}, Xe = class {
 	constructor() {
-		this.name = I.KHR_MESH_QUANTIZATION;
+		this.name = R.KHR_MESH_QUANTIZATION;
 	}
-}, V = class extends xe {
+}, U = class extends be {
 	constructor(e, t, n, r) {
 		super(e, t, n, r);
 	}
@@ -604,19 +639,19 @@ var I = {
 		return t;
 	}
 	interpolate_(e, t, n, r) {
-		let i = this.resultBuffer, a = this.sampleValues, o = this.valueSize, s = o * 2, c = o * 3, l = r - t, u = (n - t) / l, d = u * u, f = d * u, p = e * c, m = p - c, h = -2 * f + 3 * d, g = f - d, ee = 1 - h, _ = g - d + u;
+		let i = this.resultBuffer, a = this.sampleValues, o = this.valueSize, s = o * 2, c = o * 3, l = r - t, u = (n - t) / l, d = u * u, f = d * u, p = e * c, m = p - c, h = -2 * f + 3 * d, g = f - d, _ = 1 - h, v = g - d + u;
 		for (let e = 0; e !== o; e++) {
 			let t = a[m + e + o], n = a[m + e + s] * l, r = a[p + e + o], c = a[p + e] * l;
-			i[e] = ee * t + _ * n + h * r + g * c;
+			i[e] = _ * t + v * n + h * r + g * c;
 		}
 		return i;
 	}
-}, Qe = new x(), $e = class extends V {
+}, Ze = new se(), Qe = class extends U {
 	interpolate_(e, t, n, r) {
 		let i = super.interpolate_(e, t, n, r);
-		return Qe.fromArray(i).normalize().toArray(i), i;
+		return Ze.fromArray(i).normalize().toArray(i), i;
 	}
-}, H = {
+}, W = {
 	FLOAT: 5126,
 	FLOAT_MAT3: 35675,
 	FLOAT_MAT4: 35676,
@@ -635,25 +670,25 @@ var I = {
 	TRIANGLE_FAN: 6,
 	UNSIGNED_BYTE: 5121,
 	UNSIGNED_SHORT: 5123
-}, U = {
+}, G = {
 	5120: Int8Array,
 	5121: Uint8Array,
 	5122: Int16Array,
 	5123: Uint16Array,
 	5125: Uint32Array,
 	5126: Float32Array
-}, W = {
-	9728: pe,
-	9729: ee,
-	9984: ce,
-	9985: m,
-	9986: Ee,
-	9987: oe
+}, $e = {
+	9728: ue,
+	9729: ne,
+	9984: Te,
+	9985: ie,
+	9986: pe,
+	9987: p
 }, et = {
 	33071: ae,
-	33648: he,
-	10497: p
-}, G = {
+	33648: ve,
+	10497: oe
+}, K = {
 	SCALAR: 1,
 	VEC2: 2,
 	VEC3: 3,
@@ -661,7 +696,7 @@ var I = {
 	MAT2: 4,
 	MAT3: 9,
 	MAT4: 16
-}, K = {
+}, q = {
 	POSITION: "position",
 	NORMAL: "normal",
 	TANGENT: "tangent",
@@ -672,22 +707,22 @@ var I = {
 	COLOR_0: "color",
 	WEIGHTS_0: "skinWeight",
 	JOINTS_0: "skinIndex"
-}, q = {
+}, J = {
 	scale: "scale",
 	translation: "position",
 	rotation: "quaternion",
 	weights: "morphTargetInfluences"
 }, tt = {
 	CUBICSPLINE: void 0,
-	LINEAR: w,
-	STEP: fe
-}, J = {
+	LINEAR: le,
+	STEP: _e
+}, Y = {
 	OPAQUE: "OPAQUE",
 	MASK: "MASK",
 	BLEND: "BLEND"
 };
 function nt(e) {
-	return e.DefaultMaterial === void 0 && (e.DefaultMaterial = new A({
+	return e.DefaultMaterial === void 0 && (e.DefaultMaterial = new D({
 		color: 16777215,
 		emissive: 0,
 		metalness: 1,
@@ -697,10 +732,10 @@ function nt(e) {
 		side: 0
 	})), e.DefaultMaterial;
 }
-function Y(e, t, n) {
+function X(e, t, n) {
 	for (let r in n.extensions) e[r] === void 0 && (t.userData.gltfExtensions = t.userData.gltfExtensions || {}, t.userData.gltfExtensions[r] = n.extensions[r]);
 }
-function X(e, t) {
+function Z(e, t) {
 	t.extras !== void 0 && (typeof t.extras == "object" ? Object.assign(e.userData, t.extras) : console.warn("THREE.GLTFLoader: Ignoring primitive type .extras, " + t.extras));
 }
 function rt(e, t, n) {
@@ -746,16 +781,16 @@ function it(e, t) {
 	}
 }
 function at(e) {
-	let t, n = e.extensions && e.extensions[I.KHR_DRACO_MESH_COMPRESSION];
-	if (t = n ? "draco:" + n.bufferView + ":" + n.indices + ":" + Z(n.attributes) : e.indices + ":" + Z(e.attributes) + ":" + e.mode, e.targets !== void 0) for (let n = 0, r = e.targets.length; n < r; n++) t += ":" + Z(e.targets[n]);
+	let t, n = e.extensions && e.extensions[R.KHR_DRACO_MESH_COMPRESSION];
+	if (t = n ? "draco:" + n.bufferView + ":" + n.indices + ":" + Q(n.attributes) : e.indices + ":" + Q(e.attributes) + ":" + e.mode, e.targets !== void 0) for (let n = 0, r = e.targets.length; n < r; n++) t += ":" + Q(e.targets[n]);
 	return t;
 }
-function Z(e) {
+function Q(e) {
 	let t = "", n = Object.keys(e).sort();
 	for (let r = 0, i = n.length; r < i; r++) t += n[r] + ":" + e[n[r]] + ";";
 	return t;
 }
-function Q(e) {
+function $(e) {
 	switch (e) {
 		case Int8Array: return 1 / 127;
 		case Uint8Array: return 1 / 255;
@@ -767,9 +802,9 @@ function Q(e) {
 function ot(e) {
 	return e.search(/\.jpe?g($|\?)/i) > 0 || e.search(/^data\:image\/jpeg/) === 0 ? "image/jpeg" : e.search(/\.webp($|\?)/i) > 0 || e.search(/^data\:image\/webp/) === 0 ? "image/webp" : e.search(/\.ktx2($|\?)/i) > 0 || e.search(/^data\:image\/ktx2/) === 0 ? "image/ktx2" : "image/png";
 }
-var st = new M(), ct = class {
+var st = new w(), ct = class {
 	constructor(e = {}, n = {}) {
-		this.json = e, this.extensions = {}, this.plugins = {}, this.options = n, this.cache = new Ae(), this.associations = /* @__PURE__ */ new Map(), this.primitiveCache = {}, this.nodeCache = {}, this.meshCache = {
+		this.json = e, this.extensions = {}, this.plugins = {}, this.options = n, this.cache = new Oe(), this.associations = /* @__PURE__ */ new Map(), this.primitiveCache = {}, this.nodeCache = {}, this.meshCache = {
 			refs: {},
 			uses: {}
 		}, this.cameraCache = {
@@ -779,14 +814,14 @@ var st = new M(), ct = class {
 			refs: {},
 			uses: {}
 		}, this.sourceCache = {}, this.textureCache = {}, this.nodeNamesUsed = {};
-		let i = !1, a = -1, o = !1, s = -1;
+		let r = !1, i = -1, a = !1, o = -1;
 		if (typeof navigator < "u" && navigator.userAgent !== void 0) {
 			let e = navigator.userAgent;
-			i = /^((?!chrome|android).)*safari/i.test(e) === !0;
+			r = /^((?!chrome|android).)*safari/i.test(e) === !0;
 			let t = e.match(/Version\/(\d+)/);
-			a = i && t ? parseInt(t[1], 10) : -1, o = e.indexOf("Firefox") > -1, s = o ? e.match(/Firefox\/([0-9]+)\./)[1] : -1;
+			i = r && t ? parseInt(t[1], 10) : -1, a = e.indexOf("Firefox") > -1, o = a ? e.match(/Firefox\/([0-9]+)\./)[1] : -1;
 		}
-		typeof createImageBitmap > "u" || i && a < 17 || o && s < 98 ? this.textureLoader = new r(this.options.manager) : this.textureLoader = new t(this.options.manager), this.textureLoader.setCrossOrigin(this.options.crossOrigin), this.textureLoader.setRequestHeader(this.options.requestHeader), this.fileLoader = new u(this.options.manager), this.fileLoader.setResponseType("arraybuffer"), this.options.crossOrigin === "use-credentials" && this.fileLoader.setWithCredentials(!0);
+		typeof createImageBitmap > "u" || r && i < 17 || a && o < 98 ? (this.textureLoader = new v(this.options.manager), this.textureLoader.setPriority(this.options.priority), this.textureLoader.setCache(this.options.cache)) : (this.textureLoader = new t(this.options.manager), this.textureLoader.setPriority(this.options.priority), this.textureLoader.setCache(this.options.cache)), this.textureLoader.setCrossOrigin(this.options.crossOrigin), this.textureLoader.setWithCredentials(this.options.withCredentials), this.textureLoader.setRequestHeader(this.options.requestHeader), this.fileLoader = new u(this.options.manager), this.fileLoader.setPriority(this.options.priority), this.fileLoader.setCache(this.options.cache), this.fileLoader.setResponseType("arraybuffer"), (this.options.withCredentials || this.options.crossOrigin === "use-credentials") && this.fileLoader.setWithCredentials(!0);
 	}
 	setExtensions(e) {
 		this.extensions = e;
@@ -816,7 +851,7 @@ var st = new M(), ct = class {
 				parser: n,
 				userData: {}
 			};
-			return Y(i, a, r), X(a, r), Promise.all(n._invokeAll(function(e) {
+			return X(i, a, r), Z(a, r), Promise.all(n._invokeAll(function(e) {
 				return e.afterRoot && e.afterRoot(a);
 			})).then(function() {
 				for (let e of a.scenes) e.updateMatrixWorld();
@@ -938,10 +973,10 @@ var st = new M(), ct = class {
 	loadBuffer(e) {
 		let t = this.json.buffers[e], n = this.fileLoader;
 		if (t.type && t.type !== "arraybuffer") throw Error("THREE.GLTFLoader: " + t.type + " buffer type is not supported.");
-		if (t.uri === void 0 && e === 0) return Promise.resolve(this.extensions[I.KHR_BINARY_GLTF].body);
+		if (t.uri === void 0 && e === 0) return Promise.resolve(this.extensions[R.KHR_BINARY_GLTF].body);
 		let r = this.options;
 		return new Promise(function(e, i) {
-			n.load(g.resolveURL(t.uri, r.path), e, void 0, function() {
+			n.load(j.resolveURL(t.uri, r.path), e, void 0, function() {
 				i(/* @__PURE__ */ Error("THREE.GLTFLoader: Failed to load buffer \"" + t.uri + "\"."));
 			});
 		});
@@ -956,18 +991,18 @@ var st = new M(), ct = class {
 	loadAccessor(e) {
 		let t = this, r = this.json, i = this.json.accessors[e];
 		if (i.bufferView === void 0 && i.sparse === void 0) {
-			let e = G[i.type], t = U[i.componentType], r = i.normalized === !0, a = new t(i.count * e);
+			let e = K[i.type], t = G[i.componentType], r = i.normalized === !0, a = new t(i.count * e);
 			return Promise.resolve(new n(a, e, r));
 		}
 		let a = [];
 		return i.bufferView === void 0 ? a.push(null) : a.push(this.getDependency("bufferView", i.bufferView)), i.sparse !== void 0 && (a.push(this.getDependency("bufferView", i.sparse.indices.bufferView)), a.push(this.getDependency("bufferView", i.sparse.values.bufferView))), Promise.all(a).then(function(e) {
-			let a = e[0], o = G[i.type], s = U[i.componentType], c = s.BYTES_PER_ELEMENT, l = c * o, u = i.byteOffset || 0, d = i.bufferView === void 0 ? void 0 : r.bufferViews[i.bufferView].byteStride, f = i.normalized === !0, p, m;
+			let a = e[0], o = K[i.type], s = G[i.componentType], c = s.BYTES_PER_ELEMENT, l = c * o, u = i.byteOffset || 0, d = i.bufferView === void 0 ? void 0 : r.bufferViews[i.bufferView].byteStride, f = i.normalized === !0, p, m;
 			if (d && d !== l) {
 				let e = Math.floor(u / d), n = "InterleavedBuffer:" + i.bufferView + ":" + i.componentType + ":" + e + ":" + i.count, r = t.cache.get(n);
-				r || (p = new s(a, e * d, i.count * d / c), r = new de(p, d / c), t.cache.add(n, r)), m = new Ce(r, o, u % d / c, f);
+				r || (p = new s(a, e * d, i.count * d / c), r = new ge(p, d / c), t.cache.add(n, r)), m = new xe(r, o, u % d / c, f);
 			} else p = a === null ? new s(i.count * o) : new s(a, u, i.count * o), m = new n(p, o, f);
 			if (i.sparse !== void 0) {
-				let t = G.SCALAR, r = U[i.sparse.indices.componentType], c = i.sparse.indices.byteOffset || 0, l = i.sparse.values.byteOffset || 0, u = new r(e[1], c, i.sparse.count * t), d = new s(e[2], l, i.sparse.count * o);
+				let t = K.SCALAR, r = G[i.sparse.indices.componentType], c = i.sparse.indices.byteOffset || 0, l = i.sparse.values.byteOffset || 0, u = new r(e[1], c, i.sparse.count * t), d = new s(e[2], l, i.sparse.count * o);
 				a !== null && (m = new n(m.array.slice(), m.itemSize, m.normalized)), m.normalized = !1;
 				for (let e = 0, t = u.length; e < t; e++) {
 					let t = u[e];
@@ -992,7 +1027,7 @@ var st = new M(), ct = class {
 		let c = this.loadImageSource(t, n).then(function(t) {
 			t.flipY = !1, t.name = a.name || o.name || "", t.name === "" && typeof o.uri == "string" && o.uri.startsWith("data:image/") === !1 && (t.name = o.uri);
 			let n = (i.samplers || {})[a.sampler] || {};
-			return t.magFilter = W[n.magFilter] || 1006, t.minFilter = W[n.minFilter] || 1008, t.wrapS = et[n.wrapS] || 1e3, t.wrapT = et[n.wrapT] || 1e3, t.generateMipmaps = !t.isCompressedTexture && t.minFilter !== 1003 && t.minFilter !== 1006, r.associations.set(t, { textures: e }), t;
+			return t.magFilter = $e[n.magFilter] || 1006, t.minFilter = $e[n.minFilter] || 1008, t.wrapS = et[n.wrapS] || 1e3, t.wrapT = et[n.wrapT] || 1e3, t.generateMipmaps = !t.isCompressedTexture && t.minFilter !== 1003 && t.minFilter !== 1006, r.associations.set(t, { textures: e }), t;
 		}).catch(function() {
 			return null;
 		});
@@ -1001,103 +1036,111 @@ var st = new M(), ct = class {
 	loadImageSource(e, t) {
 		let n = this, r = this.json, i = this.options;
 		if (this.sourceCache[e] !== void 0) return this.sourceCache[e].then((e) => e.clone());
-		let a = r.images[e], o = self.URL || self.webkitURL, s = a.uri || "", c = !1;
-		if (a.bufferView !== void 0) s = n.getDependency("bufferView", a.bufferView).then(function(e) {
-			c = !0;
-			let t = new Blob([e], { type: a.mimeType });
-			return s = o.createObjectURL(t), s;
-		});
-		else if (a.uri === void 0) throw Error("THREE.GLTFLoader: Image " + e + " is missing URI and bufferView");
-		let l = Promise.resolve(s).then(function(e) {
+		let a = r.images[e], o = self.URL || self.webkitURL, s = a.uri || "", c = !1, l;
+		if (t.isKTX2Loader === !0 && a.bufferView !== void 0) l = n.getDependency("bufferView", a.bufferView).then(function(e) {
 			return new Promise(function(n, r) {
-				let a = n;
-				t.isImageBitmapLoader === !0 && (a = function(e) {
-					let t = new O(e);
-					t.needsUpdate = !0, n(t);
-				}), t.load(g.resolveURL(e, i.path), a, void 0, r);
+				t.parse(e, n, r);
 			});
-		}).then(function(e) {
-			return c === !0 && o.revokeObjectURL(s), X(e, a), e.userData.mimeType = a.mimeType || ot(a.uri), e;
+		});
+		else {
+			if (a.bufferView !== void 0) s = n.getDependency("bufferView", a.bufferView).then(function(e) {
+				c = !0;
+				let t = new Blob([e], { type: a.mimeType });
+				return s = o.createObjectURL(t), s;
+			});
+			else if (a.uri === void 0) throw Error("THREE.GLTFLoader: Image " + e + " is missing URI and bufferView");
+			l = Promise.resolve(s).then(function(e) {
+				return new Promise(function(n, r) {
+					let a = n;
+					t.isImageBitmapLoader === !0 && (a = function(e) {
+						let t = new E(e);
+						t.needsUpdate = !0, n(t);
+					}), t.load(j.resolveURL(e, i.path), a, void 0, r);
+				});
+			});
+		}
+		let u = l.then(function(e) {
+			return c === !0 && o.revokeObjectURL(s), Z(e, a), e.userData.mimeType = a.mimeType || ot(a.uri), e;
 		}).catch(function(e) {
 			throw console.error("THREE.GLTFLoader: Couldn't load texture", s), e;
 		});
-		return this.sourceCache[e] = l, l;
+		return this.sourceCache[e] = u, u;
 	}
 	assignTexture(e, t, n, r) {
 		let i = this;
 		return this.getDependency("texture", n.index).then(function(a) {
 			if (!a) return null;
-			if (n.texCoord !== void 0 && n.texCoord > 0 && (a = a.clone(), a.channel = n.texCoord), i.extensions[I.KHR_TEXTURE_TRANSFORM]) {
-				let e = n.extensions === void 0 ? void 0 : n.extensions[I.KHR_TEXTURE_TRANSFORM];
+			if (n.texCoord !== void 0 && n.texCoord > 0 && (a = a.clone(), a.channel = n.texCoord), i.extensions[R.KHR_TEXTURE_TRANSFORM]) {
+				let e = n.extensions === void 0 ? void 0 : n.extensions[R.KHR_TEXTURE_TRANSFORM];
 				if (e) {
 					let t = i.associations.get(a);
-					a = i.extensions[I.KHR_TEXTURE_TRANSFORM].extendTexture(a, e), i.associations.set(a, t);
+					a = i.extensions[R.KHR_TEXTURE_TRANSFORM].extendTexture(a, e), i.associations.set(a, t);
 				}
 			}
 			return r !== void 0 && (a.colorSpace = r), e[t] = a, a;
 		});
 	}
-	assignFinalMaterial(e) {
-		let t = e.geometry, n = e.material, r = t.attributes.tangent === void 0, i = t.attributes.color !== void 0, a = t.attributes.normal === void 0;
-		if (e.isPoints) {
-			let e = "PointsMaterial:" + n.uuid, t = this.cache.get(e);
-			t || (t = new l(), v.prototype.copy.call(t, n), t.color.copy(n.color), t.map = n.map, t.sizeAttenuation = !1, this.cache.add(e, t)), n = t;
-		} else if (e.isLine) {
-			let e = "LineBasicMaterial:" + n.uuid, t = this.cache.get(e);
-			t || (t = new ye(), v.prototype.copy.call(t, n), t.color.copy(n.color), t.map = n.map, this.cache.add(e, t)), n = t;
+	assignFinalMaterial(t) {
+		let n = t.geometry, r = t.material, i = n.attributes.tangent === void 0, a = n.attributes.color !== void 0, o = n.attributes.normal === void 0;
+		if (t.isPoints) {
+			let t = "PointsMaterial:" + r.uuid, n = this.cache.get(t);
+			n || (n = new h(), e.prototype.copy.call(n, r), n.color.copy(r.color), n.map = r.map, n.sizeAttenuation = !1, this.cache.add(t, n)), r = n;
+		} else if (t.isLine) {
+			let t = "LineBasicMaterial:" + r.uuid, n = this.cache.get(t);
+			n || (n = new ee(), e.prototype.copy.call(n, r), n.color.copy(r.color), n.map = r.map, this.cache.add(t, n)), r = n;
 		}
-		if (r || i || a) {
-			let e = "ClonedMaterial:" + n.uuid + ":";
-			r && (e += "derivative-tangents:"), i && (e += "vertex-colors:"), a && (e += "flat-shading:");
+		if (i || a || o) {
+			let e = "ClonedMaterial:" + r.uuid + ":";
+			i && (e += "derivative-tangents:"), a && (e += "vertex-colors:"), o && (e += "flat-shading:");
 			let t = this.cache.get(e);
-			t || (t = n.clone(), i && (t.vertexColors = !0), a && (t.flatShading = !0), r && (t.normalScale && (t.normalScale.y *= -1), t.clearcoatNormalScale && (t.clearcoatNormalScale.y *= -1)), this.cache.add(e, t), this.associations.set(t, this.associations.get(n))), n = t;
+			t || (t = r.clone(), a && (t.vertexColors = !0), o && (t.flatShading = !0), i && (t.normalScale && (t.normalScale.y *= -1), t.clearcoatNormalScale && (t.clearcoatNormalScale.y *= -1)), this.cache.add(e, t), this.associations.set(t, this.associations.get(r))), r = t;
 		}
-		e.material = n;
+		t.material = r;
 	}
 	getMaterialType() {
-		return A;
+		return D;
 	}
-	loadMaterial(t) {
-		let n = this, r = this.json, i = this.extensions, a = r.materials[t], o, s = {}, c = a.extensions || {}, l = [];
-		if (c[I.KHR_MATERIALS_UNLIT]) {
-			let e = i[I.KHR_MATERIALS_UNLIT];
-			o = e.getMaterialType(), l.push(e.extendParams(s, a, n));
+	loadMaterial(e) {
+		let t = this, n = this.json, r = this.extensions, i = n.materials[e], a, o = {}, s = i.extensions || {}, c = [];
+		if (s[R.KHR_MATERIALS_UNLIT]) {
+			let e = r[R.KHR_MATERIALS_UNLIT];
+			a = e.getMaterialType(), c.push(e.extendParams(o, i, t));
 		} else {
-			let e = a.pbrMetallicRoughness || {};
-			if (s.color = new y(1, 1, 1), s.opacity = 1, Array.isArray(e.baseColorFactor)) {
-				let t = e.baseColorFactor;
-				s.color.setRGB(t[0], t[1], t[2], b), s.opacity = t[3];
+			let n = i.pbrMetallicRoughness || {};
+			if (o.color = new b(1, 1, 1), o.opacity = 1, Array.isArray(n.baseColorFactor)) {
+				let e = n.baseColorFactor;
+				o.color.setRGB(e[0], e[1], e[2], x), o.opacity = e[3];
 			}
-			e.baseColorTexture !== void 0 && l.push(n.assignTexture(s, "map", e.baseColorTexture, C)), s.metalness = e.metallicFactor === void 0 ? 1 : e.metallicFactor, s.roughness = e.roughnessFactor === void 0 ? 1 : e.roughnessFactor, e.metallicRoughnessTexture !== void 0 && (l.push(n.assignTexture(s, "metalnessMap", e.metallicRoughnessTexture)), l.push(n.assignTexture(s, "roughnessMap", e.metallicRoughnessTexture))), o = this._invokeOne(function(e) {
-				return e.getMaterialType && e.getMaterialType(t);
-			}), l.push(Promise.all(this._invokeAll(function(e) {
-				return e.extendMaterialParams && e.extendMaterialParams(t, s);
+			n.baseColorTexture !== void 0 && c.push(t.assignTexture(o, "map", n.baseColorTexture, y)), o.metalness = n.metallicFactor === void 0 ? 1 : n.metallicFactor, o.roughness = n.roughnessFactor === void 0 ? 1 : n.roughnessFactor, n.metallicRoughnessTexture !== void 0 && (c.push(t.assignTexture(o, "metalnessMap", n.metallicRoughnessTexture)), c.push(t.assignTexture(o, "roughnessMap", n.metallicRoughnessTexture))), a = this._invokeOne(function(t) {
+				return t.getMaterialType && t.getMaterialType(e);
+			}), c.push(Promise.all(this._invokeAll(function(t) {
+				return t.extendMaterialParams && t.extendMaterialParams(e, o);
 			})));
 		}
-		a.doubleSided === !0 && (s.side = 2);
-		let u = a.alphaMode || J.OPAQUE;
-		if (u === J.BLEND ? (s.transparent = !0, s.depthWrite = !1) : (s.transparent = !1, u === J.MASK && (s.alphaTest = a.alphaCutoff === void 0 ? .5 : a.alphaCutoff)), a.normalTexture !== void 0 && o !== T && (l.push(n.assignTexture(s, "normalMap", a.normalTexture)), s.normalScale = new e(1, 1), a.normalTexture.scale !== void 0)) {
-			let e = a.normalTexture.scale;
-			s.normalScale.set(e, e);
+		i.doubleSided === !0 && (o.side = 2);
+		let l = i.alphaMode || Y.OPAQUE;
+		if (l === Y.BLEND ? (o.transparent = !0, o.depthWrite = !1) : (o.transparent = !1, l === Y.MASK && (o.alphaTest = i.alphaCutoff === void 0 ? .5 : i.alphaCutoff)), i.normalTexture !== void 0 && a !== k && (c.push(t.assignTexture(o, "normalMap", i.normalTexture)), o.normalScale = new O(1, 1), i.normalTexture.scale !== void 0)) {
+			let e = i.normalTexture.scale;
+			o.normalScale.set(e, e);
 		}
-		if (a.occlusionTexture !== void 0 && o !== T && (l.push(n.assignTexture(s, "aoMap", a.occlusionTexture)), a.occlusionTexture.strength !== void 0 && (s.aoMapIntensity = a.occlusionTexture.strength)), a.emissiveFactor !== void 0 && o !== T) {
-			let e = a.emissiveFactor;
-			s.emissive = new y().setRGB(e[0], e[1], e[2], b);
+		if (i.occlusionTexture !== void 0 && a !== k && (c.push(t.assignTexture(o, "aoMap", i.occlusionTexture)), i.occlusionTexture.strength !== void 0 && (o.aoMapIntensity = i.occlusionTexture.strength)), i.emissiveFactor !== void 0 && a !== k) {
+			let e = i.emissiveFactor;
+			o.emissive = new b().setRGB(e[0], e[1], e[2], x);
 		}
-		return a.emissiveTexture !== void 0 && o !== T && l.push(n.assignTexture(s, "emissiveMap", a.emissiveTexture, C)), Promise.all(l).then(function() {
-			let e = new o(s);
-			return a.name && (e.name = a.name), X(e, a), n.associations.set(e, { materials: t }), a.extensions && Y(i, e, a), e;
+		return i.emissiveTexture !== void 0 && a !== k && c.push(t.assignTexture(o, "emissiveMap", i.emissiveTexture, y)), Promise.all(c).then(function() {
+			let n = new a(o);
+			return i.name && (n.name = i.name), Z(n, i), t.associations.set(n, { materials: e }), i.extensions && X(r, n, i), n;
 		});
 	}
 	createUniqueName(e) {
-		let t = De.sanitizeNodeName(e || "");
+		let t = i.sanitizeNodeName(e || "");
 		return t in this.nodeNamesUsed ? t + "_" + ++this.nodeNamesUsed[t] : (this.nodeNamesUsed[t] = 0, t);
 	}
 	loadGeometries(e) {
 		let t = this, n = this.extensions, r = this.primitiveCache;
 		function i(e) {
-			return n[I.KHR_DRACO_MESH_COMPRESSION].decodePrimitive(e, t).then(function(n) {
-				return $(n, e, t);
+			return n[R.KHR_DRACO_MESH_COMPRESSION].decodePrimitive(e, t).then(function(n) {
+				return ut(n, e, t);
 			});
 		}
 		let a = [];
@@ -1106,7 +1149,7 @@ var st = new M(), ct = class {
 			if (c) a.push(c.promise);
 			else {
 				let e;
-				e = o.extensions && o.extensions[I.KHR_DRACO_MESH_COMPRESSION] ? i(o) : $(new ve(), o, t), r[s] = {
+				e = o.extensions && o.extensions[R.KHR_DRACO_MESH_COMPRESSION] ? i(o) : ut(new T(), o, t), o.mode === W.TRIANGLE_STRIP ? e = e.then((e) => F(e, 1)) : o.mode === W.TRIANGLE_FAN && (e = e.then((e) => F(e, 2))), r[s] = {
 					primitive: o,
 					promise: e
 				}, a.push(e);
@@ -1115,32 +1158,34 @@ var st = new M(), ct = class {
 		return Promise.all(a);
 	}
 	loadMesh(e) {
-		let t = this, n = this.json, r = this.extensions, i = n.meshes[e], a = i.primitives, o = [];
-		for (let e = 0, t = a.length; e < t; e++) {
-			let t = a[e].material === void 0 ? nt(this.cache) : this.getDependency("material", a[e].material);
-			o.push(t);
+		let t = this, n = this.json, i = this.extensions, a = n.meshes[e], o = a.primitives, s = [];
+		for (let e = 0, t = o.length; e < t; e++) {
+			let t = o[e].material === void 0 ? nt(this.cache) : this.getDependency("material", o[e].material);
+			s.push(t);
 		}
-		return o.push(t.loadGeometries(a)), Promise.all(o).then(function(n) {
-			let o = n.slice(0, n.length - 1), s = n[n.length - 1], l = [];
-			for (let n = 0, u = s.length; n < u; n++) {
-				let u = s[n], d = a[n], f, p = o[n];
-				if (d.mode === H.TRIANGLES || d.mode === H.TRIANGLE_STRIP || d.mode === H.TRIANGLE_FAN || d.mode === void 0) f = i.isSkinnedMesh === !0 ? new le(u, p) : new _e(u, p), f.isSkinnedMesh === !0 && f.normalizeSkinWeights(), d.mode === H.TRIANGLE_STRIP ? f.geometry = N(f.geometry, 1) : d.mode === H.TRIANGLE_FAN && (f.geometry = N(f.geometry, 2));
-				else if (d.mode === H.LINES) f = new h(u, p);
-				else if (d.mode === H.LINE_STRIP) f = new be(u, p);
-				else if (d.mode === H.LINE_LOOP) f = new c(u, p);
-				else if (d.mode === H.POINTS) f = new ne(u, p);
-				else throw Error("THREE.GLTFLoader: Primitive mode unsupported: " + d.mode);
-				Object.keys(f.geometry.morphAttributes).length > 0 && it(f, i), f.name = t.createUniqueName(i.name || "mesh_" + e), X(f, i), d.extensions && Y(r, f, d), t.assignFinalMaterial(f), l.push(f);
+		return s.push(t.loadGeometries(o)), Promise.all(s).then(async function(n) {
+			let s = n.slice(0, n.length - 1), c = n[n.length - 1], u = [];
+			for (let n = 0, d = c.length; n < d; n++) {
+				let d = c[n], f = o[n], p, h = s[n];
+				if (f.mode === W.TRIANGLES || f.mode === W.TRIANGLE_STRIP || f.mode === W.TRIANGLE_FAN || f.mode === void 0) {
+					let e = a.isSkinnedMesh === !0, t = d.hasAttribute("skinIndex") && d.hasAttribute("skinWeight");
+					e && t === !1 && console.warn("THREE.GLTFLoader: Missing skinIndex or skinWeight attributes. Skinning disabled."), p = e && t ? new we(d, h) : new fe(d, h), p.isSkinnedMesh === !0 && p.normalizeSkinWeights();
+				} else if (f.mode === W.LINES) p = new _(d, h);
+				else if (f.mode === W.LINE_STRIP) p = new r(d, h);
+				else if (f.mode === W.LINE_LOOP) p = new m(d, h);
+				else if (f.mode === W.POINTS) p = new l(d, h);
+				else throw Error("THREE.GLTFLoader: Primitive mode unsupported: " + f.mode);
+				Object.keys(p.geometry.morphAttributes).length > 0 && it(p, a), p.name = t.createUniqueName(a.name || "mesh_" + e), Z(p, a), f.extensions && X(i, p, f), t.assignFinalMaterial(p), u.push(p);
 			}
-			for (let n = 0, r = l.length; n < r; n++) t.associations.set(l[n], {
+			for (let n = 0, r = u.length; n < r; n++) t.associations.set(u[n], {
 				meshes: e,
 				primitives: n
 			});
-			if (l.length === 1) return i.extensions && Y(r, l[0], i), l[0];
-			let u = new j();
-			i.extensions && Y(r, u, i), t.associations.set(u, { meshes: e });
-			for (let e = 0, t = l.length; e < t; e++) u.add(l[e]);
-			return u;
+			if (u.length === 1) return a.extensions && X(i, u[0], a), u[0];
+			let d = new M();
+			a.extensions && X(i, d, a), t.associations.set(d, { meshes: e });
+			for (let e = 0, t = u.length; e < t; e++) d.add(u[e]);
+			return d;
 		});
 	}
 	loadCamera(e) {
@@ -1149,7 +1194,7 @@ var st = new M(), ct = class {
 			console.warn("THREE.GLTFLoader: Missing camera parameters.");
 			return;
 		}
-		return n.type === "perspective" ? t = new te(ue.radToDeg(r.yfov), r.aspectRatio || 1, r.znear || 1, r.zfar || 2e6) : n.type === "orthographic" && (t = new s(-r.xmag, r.xmag, r.ymag, -r.ymag, r.znear, r.zfar)), n.name && (t.name = this.createUniqueName(n.name)), X(t, n), Promise.resolve(t);
+		return n.type === "perspective" ? t = new ye(Ce.radToDeg(r.yfov), r.aspectRatio || 1, r.znear || 1, r.zfar || 2e6) : n.type === "orthographic" && (t = new s(-r.xmag, r.xmag, r.ymag, -r.ymag, r.znear, r.zfar)), n.name && (t.name = this.createUniqueName(n.name)), Z(t, n), Promise.resolve(t);
 	}
 	loadSkin(e) {
 		let t = this.json.skins[e], n = [];
@@ -1160,11 +1205,11 @@ var st = new M(), ct = class {
 				let o = r[e];
 				if (o) {
 					i.push(o);
-					let t = new M();
+					let t = new w();
 					n !== null && t.fromArray(n.array, e * 16), a.push(t);
 				} else console.warn("THREE.GLTFLoader: Joint \"%s\" could not be found.", t.joints[e]);
 			}
-			return new Se(i, a);
+			return new me(i, a);
 		});
 	}
 	loadAnimation(e) {
@@ -1188,8 +1233,8 @@ var st = new M(), ct = class {
 				let p = n._createAnimationTracks(r, i, u, d, f);
 				if (p) for (let e = 0; e < p.length; e++) l.push(p[e]);
 			}
-			let u = new se(i, void 0, l);
-			return X(u, r), u;
+			let u = new de(i, void 0, l);
+			return Z(u, r), u;
 		});
 	}
 	createNodeMesh(e) {
@@ -1217,7 +1262,7 @@ var st = new M(), ct = class {
 			for (let e = 0, r = n.length; e < r; e++) t.add(n[e]);
 			if (t.userData.pivot !== void 0 && n.length > 0) {
 				let e = t.userData.pivot, r = n[0];
-				t.pivot = new E().fromArray(e), t.position.x -= e[0], t.position.y -= e[1], t.position.z -= e[2], r.position.set(0, 0, 0), delete t.userData.pivot;
+				t.pivot = new N().fromArray(e), t.position.x -= e[0], t.position.y -= e[1], t.position.z -= e[2], r.position.set(0, 0, 0), delete t.userData.pivot;
 			}
 			return t;
 		});
@@ -1225,82 +1270,82 @@ var st = new M(), ct = class {
 	_loadNodeShallow(e) {
 		let t = this.json, n = this.extensions, r = this;
 		if (this.nodeCache[e] !== void 0) return this.nodeCache[e];
-		let o = t.nodes[e], s = o.name ? r.createUniqueName(o.name) : "", c = [], l = r._invokeOne(function(t) {
+		let i = t.nodes[e], o = i.name ? r.createUniqueName(i.name) : "", s = [], c = r._invokeOne(function(t) {
 			return t.createNodeMesh && t.createNodeMesh(e);
 		});
-		return l && c.push(l), o.camera !== void 0 && c.push(r.getDependency("camera", o.camera).then(function(e) {
-			return r._getNodeRef(r.cameraCache, o.camera, e);
+		return c && s.push(c), i.camera !== void 0 && s.push(r.getDependency("camera", i.camera).then(function(e) {
+			return r._getNodeRef(r.cameraCache, i.camera, e);
 		})), r._invokeAll(function(t) {
 			return t.createNodeAttachment && t.createNodeAttachment(e);
 		}).forEach(function(e) {
-			c.push(e);
-		}), this.nodeCache[e] = Promise.all(c).then(function(t) {
-			let c;
-			if (c = o.isBone === !0 ? new i() : t.length > 1 ? new j() : t.length === 1 ? t[0] : new a(), c !== t[0]) for (let e = 0, n = t.length; e < n; e++) c.add(t[e]);
-			if (o.name && (c.userData.name = o.name, c.name = s), X(c, o), o.extensions && Y(n, c, o), o.matrix !== void 0) {
-				let e = new M();
-				e.fromArray(o.matrix), c.applyMatrix4(e);
-			} else o.translation !== void 0 && c.position.fromArray(o.translation), o.rotation !== void 0 && c.quaternion.fromArray(o.rotation), o.scale !== void 0 && c.scale.fromArray(o.scale);
-			if (!r.associations.has(c)) r.associations.set(c, {});
-			else if (o.mesh !== void 0 && r.meshCache.refs[o.mesh] > 1) {
-				let e = r.associations.get(c);
-				r.associations.set(c, { ...e });
+			s.push(e);
+		}), this.nodeCache[e] = Promise.all(s).then(function(t) {
+			let s;
+			if (s = i.isBone === !0 ? new a() : t.length > 1 ? new M() : t.length === 1 ? t[0] : new P(), s !== t[0]) for (let e = 0, n = t.length; e < n; e++) s.add(t[e]);
+			if (i.name && (s.userData.name = i.name, s.name = o), Z(s, i), i.extensions && X(n, s, i), i.matrix !== void 0) {
+				let e = new w();
+				e.fromArray(i.matrix), s.applyMatrix4(e);
+			} else i.translation !== void 0 && s.position.fromArray(i.translation), i.rotation !== void 0 && s.quaternion.fromArray(i.rotation), i.scale !== void 0 && s.scale.fromArray(i.scale);
+			if (!r.associations.has(s)) r.associations.set(s, {});
+			else if (i.mesh !== void 0 && r.meshCache.refs[i.mesh] > 1) {
+				let e = r.associations.get(s);
+				r.associations.set(s, { ...e });
 			}
-			return r.associations.get(c).nodes = e, c;
+			return r.associations.get(s).nodes = e, s;
 		}), this.nodeCache[e];
 	}
-	loadScene(e) {
-		let t = this.extensions, n = this.json.scenes[e], r = this, i = new j();
-		n.name && (i.name = r.createUniqueName(n.name)), X(i, n), n.extensions && Y(t, i, n);
-		let a = n.nodes || [], o = [];
-		for (let e = 0, t = a.length; e < t; e++) o.push(r.getDependency("node", a[e]));
-		return Promise.all(o).then(function(e) {
-			for (let t = 0, n = e.length; t < n; t++) {
-				let n = e[t];
-				n.parent === null ? i.add(n) : i.add(Oe(n));
+	loadScene(t) {
+		let n = this.extensions, r = this.json.scenes[t], i = this, a = new M();
+		r.name && (a.name = i.createUniqueName(r.name)), Z(a, r), r.extensions && X(n, a, r);
+		let o = r.nodes || [], s = [];
+		for (let e = 0, t = o.length; e < t; e++) s.push(i.getDependency("node", o[e]));
+		return Promise.all(s).then(function(t) {
+			for (let e = 0, n = t.length; e < n; e++) {
+				let n = t[e];
+				n.parent === null ? a.add(n) : a.add(Ee(n));
 			}
-			return r.associations = ((e) => {
-				let t = /* @__PURE__ */ new Map();
-				for (let [e, n] of r.associations) (e instanceof v || e instanceof O) && t.set(e, n);
-				return e.traverse((e) => {
-					let n = r.associations.get(e);
-					n != null && t.set(e, n);
-				}), t;
-			})(i), i;
+			return i.associations = ((t) => {
+				let n = /* @__PURE__ */ new Map();
+				for (let [t, r] of i.associations) (t instanceof e || t instanceof E) && n.set(t, r);
+				return t.traverse((e) => {
+					let t = i.associations.get(e);
+					t != null && n.set(e, t);
+				}), n;
+			})(a), a;
 		});
 	}
 	_createAnimationTracks(e, t, n, r, i) {
-		let a = [], o = e.name ? e.name : e.uuid, s = [];
-		function c(e) {
-			e.morphTargetInfluences && s.push(e.name ? e.name : e.uuid);
+		let a = [], s = e.name ? e.name : e.uuid, c = [];
+		function l(e) {
+			e.morphTargetInfluences && c.push(e.name ? e.name : e.uuid);
 		}
-		q[i.path] === q.weights ? (c(e), e.isGroup && e.children.forEach(c)) : s.push(o);
-		let l;
-		switch (q[i.path]) {
-			case q.weights:
-				l = re;
+		J[i.path] === J.weights ? (l(e), e.isGroup && e.children.forEach(l)) : c.push(s);
+		let u;
+		switch (J[i.path]) {
+			case J.weights:
+				u = o;
 				break;
-			case q.rotation:
-				l = S;
+			case J.rotation:
+				u = f;
 				break;
-			case q.translation:
-			case q.scale:
-				l = k;
+			case J.translation:
+			case J.scale:
+				u = S;
 				break;
 			default:
 				switch (n.itemSize) {
 					case 1:
-						l = re;
+						u = o;
 						break;
 					default:
-						l = k;
+						u = S;
 						break;
 				}
 				break;
 		}
-		let u = r.interpolation === void 0 ? w : tt[r.interpolation], d = this._getArrayFromAccessor(n);
-		for (let e = 0, n = s.length; e < n; e++) {
-			let n = new l(s[e] + "." + q[i.path], t.array, d, u);
+		let d = r.interpolation === void 0 ? le : tt[r.interpolation], p = this._getArrayFromAccessor(n);
+		for (let e = 0, n = c.length; e < n; e++) {
+			let n = new u(c[e] + "." + J[i.path], t.array, p, d);
 			r.interpolation === "CUBICSPLINE" && this._createCubicSplineTrackInterpolant(n), a.push(n);
 		}
 		return a;
@@ -1308,7 +1353,7 @@ var st = new M(), ct = class {
 	_getArrayFromAccessor(e) {
 		let t = e.array;
 		if (e.normalized) {
-			let e = Q(t.constructor), n = new Float32Array(t.length);
+			let e = $(t.constructor), n = new Float32Array(t.length);
 			for (let r = 0, i = t.length; r < i; r++) n[r] = t[r] * e;
 			t = n;
 		}
@@ -1316,17 +1361,17 @@ var st = new M(), ct = class {
 	}
 	_createCubicSplineTrackInterpolant(e) {
 		e.createInterpolant = function(e) {
-			return new (this instanceof S ? $e : V)(this.times, this.values, this.getValueSize() / 3, e);
+			return new (this instanceof f ? Qe : U)(this.times, this.values, this.getValueSize() / 3, e);
 		}, e.createInterpolant.isInterpolantFactoryMethodGLTFCubicSpline = !0;
 	}
 };
 function lt(e, t, n) {
-	let r = t.attributes, i = new o();
+	let r = t.attributes, i = new c();
 	if (r.POSITION !== void 0) {
 		let e = n.json.accessors[r.POSITION], t = e.min, a = e.max;
 		if (t !== void 0 && a !== void 0) {
-			if (i.set(new E(t[0], t[1], t[2]), new E(a[0], a[1], a[2])), e.normalized) {
-				let t = Q(U[e.componentType]);
+			if (i.set(new N(t[0], t[1], t[2]), new N(a[0], a[1], a[2])), e.normalized) {
+				let t = $(G[e.componentType]);
 				i.min.multiplyScalar(t), i.max.multiplyScalar(t);
 			}
 		} else {
@@ -1336,14 +1381,14 @@ function lt(e, t, n) {
 	} else return;
 	let a = t.targets;
 	if (a !== void 0) {
-		let e = new E(), t = new E();
+		let e = new N(), t = new N();
 		for (let r = 0, i = a.length; r < i; r++) {
 			let i = a[r];
 			if (i.POSITION !== void 0) {
 				let r = n.json.accessors[i.POSITION], a = r.min, o = r.max;
 				if (a !== void 0 && o !== void 0) {
 					if (t.setX(Math.max(Math.abs(a[0]), Math.abs(o[0]))), t.setY(Math.max(Math.abs(a[1]), Math.abs(o[1]))), t.setZ(Math.max(Math.abs(a[2]), Math.abs(o[2]))), r.normalized) {
-						let e = Q(U[r.componentType]);
+						let e = $(G[r.componentType]);
 						t.multiplyScalar(e);
 					}
 					e.max(t);
@@ -1353,10 +1398,10 @@ function lt(e, t, n) {
 		i.expandByVector(e);
 	}
 	e.boundingBox = i;
-	let s = new Te();
-	i.getCenter(s.center), s.radius = i.min.distanceTo(i.max) / 2, e.boundingSphere = s;
+	let o = new he();
+	i.getCenter(o.center), o.radius = i.min.distanceTo(i.max) / 2, e.boundingSphere = o;
 }
-function $(e, t, n) {
+function ut(e, t, n) {
 	let r = t.attributes, i = [];
 	function a(t, r) {
 		return n.getDependency("accessor", t).then(function(t) {
@@ -1364,7 +1409,7 @@ function $(e, t, n) {
 		});
 	}
 	for (let t in r) {
-		let n = K[t] || t.toLowerCase();
+		let n = q[t] || t.toLowerCase();
 		n in e.attributes || i.push(a(r[t], n));
 	}
 	if (t.indices !== void 0 && !e.index) {
@@ -1373,9 +1418,9 @@ function $(e, t, n) {
 		});
 		i.push(r);
 	}
-	return d.workingColorSpace !== "srgb-linear" && "COLOR_0" in r && console.warn(`THREE.GLTFLoader: Converting vertex colors from "srgb-linear" to "${d.workingColorSpace}" not supported.`), X(e, t), lt(e, t, n), Promise.all(i).then(function() {
+	return d.workingColorSpace !== "srgb-linear" && "COLOR_0" in r && console.warn(`THREE.GLTFLoader: Converting vertex colors from "srgb-linear" to "${d.workingColorSpace}" not supported.`), Z(e, t), lt(e, t, n), Promise.all(i).then(function() {
 		return t.targets === void 0 ? e : rt(e, t.targets, n);
 	});
 }
 //#endregion
-export { ke as GLTFLoader };
+export { De as GLTFLoader };

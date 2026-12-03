@@ -12,10 +12,6 @@
  * margins) while circle size stays constant, so each added gene squeezed rows
  * until circles overlapped; height now grows by DOT_PLOT_ROW_HEIGHT per gene.
  *
- * Matrix retry: AnnData loader caches CSR matrix promise on first gene
- * selection, rejected ones included, so one failed fetch broke every later
- * selection until reload; dropping rejected promise lets next one fetch again.
- *
  * Auto-fill: segmentation channels are filled when they switch to gene
  * colouring and unfilled when they switch away. Acting on transitions only
  * leaves Filled ticked or unticked by hand until next switch, and respects
@@ -68,6 +64,12 @@ export function gatewayGeneMappingUrl() {
   return new URL(GENE_MAPPING_PATH, import.meta.url).href;
 }
 
+// Scatterplot's [scopes, scopesBy, values]: gateway tab's own from props,
+// else Vitessce's mapping by view uid; hooks run either way, keeping order
+export function gatewayViewMapping(props, mapping, scopes, scopesBy) {
+  return props.gatewayTab ? [scopes, scopesBy, undefined] : mapping;
+}
+
 // Vega-Lite's default step for discrete axes, which also sizes dot plot's
 // largest circle (19 px measured), so rows this tall never overlap
 const DOT_PLOT_ROW_HEIGHT = 20;
@@ -76,15 +78,6 @@ const DOT_PLOT_ROW_HEIGHT = 20;
 export function gatewayDotPlotHeight(defaultHeight, rows) {
   const genes = new Set(rows.map((row) => row.keyFeature)).size;
   return Math.max(defaultHeight, genes * DOT_PLOT_ROW_HEIGHT);
-}
-
-// Cached load promise, dropped if it rejects so next call fetches again
-export function gatewayForgetOnReject(owner, key) {
-  const promise = owner[key];
-  promise.catch(() => {
-    if (owner[key] === promise) owner[key] = undefined;
-  });
-  return promise;
 }
 
 // Microns per world unit of spatial view; null hides scale bar

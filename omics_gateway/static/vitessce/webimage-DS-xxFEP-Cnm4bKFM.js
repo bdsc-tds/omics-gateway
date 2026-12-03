@@ -1,5 +1,5 @@
-import { S as e } from "./index-CDVgyDq2-WsDkulZ2.js";
-//#region node_modules/vitessce/dist/webimage-BilIOhkt.js
+import { g as e } from "./index-BL5KKRfQ-CPrdY855.js";
+//#region node_modules/vitessce/dist/webimage-DS-xxFEP.js
 var t = class extends e {
 	constructor() {
 		if (super(), typeof createImageBitmap > "u") throw Error("Cannot decode WebImage as `createImageBitmap` is not available");

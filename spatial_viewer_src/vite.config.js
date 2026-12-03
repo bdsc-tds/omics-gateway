@@ -42,15 +42,17 @@ const PATCHES = [
   {
     // Vendored copy instead of data-1.vitessce.io
     name: 'gene mapping',
-    find: 'Vir = "https://data-1.vitessce.io/genes_filtered.json"',
-    replace: 'Vir = gatewayGeneMappingUrl()',
+    find: 'WIi = "https://data-1.vitessce.io/genes_filtered.json"',
+    replace: 'WIi = gatewayGeneMappingUrl()',
   },
   {
     // Embedding cells absent from matrix (other samples' in sample's Merged
-    // UMAP) get -1, kept from colormap below (i: matrix row per point)
+    // UMAP) read row -1, kept as -1 so colormap below skips them (a: matrix
+    // row per point)
     name: 'missing expression',
-    find: 'const s = i[A];\n      return n[0][s];',
-    replace: 'const s = i[A];\n      return s === void 0 ? -1 : n[0][s];',
+    find: 'const a = r === u8e ? s : r[s];\n      return n[0][a];',
+    replace:
+      'const a = r === u8e ? s : r[s];\n      return a < 0 ? -1 : n[0][a];',
   },
   {
     // Points without expression keep own colour, default grey for them
@@ -64,89 +66,73 @@ const PATCHES = [
     // Unassigned cells grey, darker than unselected ones; other sets take
     // palette slot from config's set order (o: set node)
     name: 'set colours',
-    find: 'const C = o.color ? o.color : Tl[l % Tl.length];',
+    find: 'const f = o.color ? o.color : xl[c % xl.length];',
     replace:
-      'const C = o.color ? o.color : ' +
+      'const f = o.color ? o.color : ' +
       'o.name === "Unassigned" ? [128, 128, 128] : ' +
-      'Tl[gatewaySetColourIndex(A, o.name, l) % Tl.length];',
+      'xl[gatewaySetColourIndex(s, o.name, c) % xl.length];',
   },
   {
-    // Carried set colours completed by loader's for sets they lack (i:
-    // coordination type, n: current values, r: loader's value)
+    // Carried set colours completed by loader's for sets they lack (r:
+    // coordination type, n: current values, i: loader's value)
     name: 'set colours complete',
-    find: '(n && n[i]) === null && A && A(r);',
+    find: '(n && n[r]) === null && s && s(i);',
     replace:
-      '(n && n[i]) === null ? A && A(r) : ' +
-      'A && gatewayCompleteSetColours(i, n && n[i], r, A);',
+      '(n && n[r]) === null ? s && s(i) : ' +
+      's && gatewayCompleteSetColours(r, n && n[r], i, s);',
   },
   {
     // Scatterplot legend lists set colours too, as spatial view's does; it
-    // was given no colours, so set-coloured UMAPs had none (w: obsSetColor)
+    // was given no colours, so set-coloured UMAPs had none ($: obsSetColor)
     name: 'scatterplot set legend',
-    find: '    obsSetSelection: W,\n    extent: Gs,',
-    replace: '    obsSetSelection: W,\n    obsSetColor: w,\n    extent: Gs,',
+    find: '    obsSetSelection: F,\n    extent: Ec,',
+    replace: '    obsSetSelection: F,\n    obsSetColor: $,\n    extent: Ec,',
   },
   {
     // View prop hiding pointer and lasso tools, which scatterplot does not
     // pass on (t: view props)
     name: 'scatterplot hide tools',
-    find: 'children: [_(SSe, {\n    ref: bt,\n    uuid: e,',
+    find: 'children: [H(Uxe, {\n    ref: Gt,\n    uuid: e,',
     replace:
-      'children: [_(SSe, {\n    ref: bt,\n    uuid: e,\n' +
+      'children: [H(Uxe, {\n    ref: Gt,\n    uuid: e,\n' +
       '    hideTools: t.hideTools,',
   },
   {
-    // Preset selection (UMAP by Sample) stratified before sets load found no
-    // set, warning once per set; wait for sets (W: selection, mt: sets status)
-    name: 'scatterplot waits for sets',
-    find: 'if (Ti?.data) {\n      const [Xi, mi] = UQn(',
-    replace:
-      'if (Ti?.data && !(W?.length && mt === "loading")) {\n' +
-      '      const [Xi, mi] = UQn(',
-  },
-  {
     // Tooltip stacking offset moved crosshair drawn for other views' hover
-    // below cell (f: hovered view, e: this view, O: cell's y)
+    // below cell (C: hovered view, e: this view, Z: cell's y)
     name: 'crosshair position',
-    find: 'y: O + (R += 20 + 15 * Object.keys(G).length),',
-    replace: 'y: f === e ? O + (R += 20 + 15 * Object.keys(G).length) : O,',
+    find: 'y: Z + (S += 20 + 15 * Object.keys($).length),',
+    replace: 'y: C === e ? Z + (S += 20 + 15 * Object.keys($).length) : Z,',
   },
   {
     // Tooltip gets spots' sets, which spatial layers already receive
     name: 'spot tooltip sets data',
-    find: 'obsSegmentationsSetsData: Hr,',
-    replace: 'obsSegmentationsSetsData: Hr, obsSpotsSetsData: at,',
+    find: 'obsSegmentationsSetsData: us,',
+    replace: 'obsSegmentationsSetsData: us, obsSpotsSetsData: Uc,',
   },
   {
     // Spot rows built as cells' are; crosshair offset as 'crosshair position'
     name: 'spot tooltip sets',
     find:
-      '    return _(SO, { parentUuid: e, sourceUuid: f, tooltipsVisible: Z, ' +
-      'tooltipCrosshairsVisible: J, width: n, height: i, info: {\n' +
+      '    return H(EV, { parentUuid: e, sourceUuid: C, tooltipsVisible: T, ' +
+      'tooltipCrosshairsVisible: R, width: n, height: r, info: {\n' +
       // biome-ignore lint/suspicious/noTemplateCurlyInString: Vitessce's code
-      '      [`${vi(b)} ID`]: y\n' +
-      '    }, x: k, y: X + (R += 30), featureType: o, featureLabelsMap: A }, E);\n' +
-      '  }), a?.map((E) => {',
+      '      [`${Hr(_)} ID`]: Q\n' +
+      '    }, x: F, y: $ + (S += 30), featureType: o, featureLabelsMap: s }, w);\n' +
+      '  }), l?.map((w) => {',
     replace:
-      '    const gatewayInfo = Pfi(t.obsSpotsSetsData?.[E], b, y);\n' +
-      '    return _(SO, { parentUuid: e, sourceUuid: f, tooltipsVisible: Z, ' +
-      'tooltipCrosshairsVisible: J, width: n, height: i, info: gatewayInfo, ' +
-      'x: k, y: f === e ? X + (R += 20 + 15 * Object.keys(gatewayInfo).length) ' +
-      ': X, featureType: o, featureLabelsMap: A }, E);\n' +
-      '  }), a?.map((E) => {',
+      '    const gatewayInfo = DLr(t.obsSpotsSetsData?.[w], _, Q);\n' +
+      '    return H(EV, { parentUuid: e, sourceUuid: C, tooltipsVisible: T, ' +
+      'tooltipCrosshairsVisible: R, width: n, height: r, info: gatewayInfo, ' +
+      'x: F, y: C === e ? $ + (S += 20 + 15 * Object.keys(gatewayInfo).length) ' +
+      ': $, featureType: o, featureLabelsMap: s }, w);\n' +
+      '  }), l?.map((w) => {',
   },
   {
-    // Dot plot height grows with genes (f: dot plot data)
+    // Dot plot height grows with genes (C: dot plot data)
     name: 'dot plot height',
-    find: 'Z = n ? Dl(A - E - b - 50, 10, 1 / 0) :',
-    replace: 'Z = n ? gatewayDotPlotHeight(Dl(A - E - b - 50, 10, 1 / 0), f) :',
-  },
-  {
-    // Matrix retry: zarr arrays of sparse X, opened once per loader
-    name: 'matrix arrays retry',
-    find: '{ kind: "array" }))), this.sparseArrays);',
-    replace:
-      '{ kind: "array" }))), gatewayForgetOnReject(this, "sparseArrays"));',
+    find: 'T = n ? Xc(s - w - _ - 50, 10, 1 / 0) :',
+    replace: 'T = n ? gatewayDotPlotHeight(Xc(s - w - _ - 50, 10, 1 / 0), C) :',
   },
   {
     // Transcripts load below Vitessce's zoom -1 cutoff, in coarser tiles
@@ -155,104 +141,81 @@ const PATCHES = [
     replace: `maxZoom: -1,\n      minZoom: ${POINT_MIN_ZOOM},\n      tileSize: 512,`,
   },
   {
-    // Transcripts stay visible when zoomed out (radius is in world units)
+    // Transcripts stay visible when zoomed out (radius is in world units);
+    // floor kept below radius cap (C), which follows point radius
     name: 'point min size',
-    find: 'getRadius: 5,\n          radiusMaxPixels: 3,',
+    find: 'getRadius: y,\n          radiusMaxPixels: C,',
     replace:
-      'getRadius: 5,\n          radiusMinPixels: 1,\n          radiusMaxPixels: 3,',
+      'getRadius: y,\n          radiusMinPixels: Math.min(1, C),\n' +
+      '          radiusMaxPixels: C,',
   },
   {
     // Coarse tiles split into at most 4x4 row-group lookups, not 256-unit
     // squares (n: tile bbox); each lookup rescans query cache
     name: 'point tile lookups',
-    find: 'a = o ?? "morton_code_2d", l = 256;',
+    find: 'l = o ?? "morton_code_2d", c = 256;',
     replace:
-      'a = o ?? "morton_code_2d", ' +
-      'l = Math.max(256, Math.max(n.right - n.left, n.bottom - n.top) / 4);',
+      'l = o ?? "morton_code_2d", ' +
+      'c = Math.max(256, Math.max(n.right - n.left, n.bottom - n.top) / 4);',
   },
   {
-    // Matrix retry: dense copy of CSR X, built on first gene selection
-    name: 'matrix CSR retry',
-    find:
-      's[a * i[1] + d] = u;\n        }\n        a += 1;\n' +
-      '      }), s;\n    }), this._sparseMatrix);',
-    replace:
-      's[a * i[1] + d] = u;\n        }\n        a += 1;\n' +
-      '      }), s;\n    }), gatewayForgetOnReject(this, "_sparseMatrix"));',
-  },
-  {
-    // Point colours in beta spatial view (ft: point layer coordination, Ke:
+    // Point colours in beta spatial view (G: point layer coordination, fa:
     // point gene indices)
     name: 'point colours',
-    find: '[Ke, it, Ct] = Nfe(f, S, B, p),',
+    find: '[fa, da, Gr] = JSe(S, w, C, _),',
     replace:
-      '[Ke, it, Ct] = Nfe(f, S, B, p), ' +
-      'gatewayPointColoursDone = useGatewayPointColours(ft, Ke),',
+      '[fa, da, Gr] = JSe(S, w, C, _), ' +
+      'gatewayPointColoursDone = useGatewayPointColours(G, fa),',
+  },
+  {
+    // Layer controller keeps colours of deselected genes, so edited colour
+    // survives reselection (I: featureColor, C: featureSelection)
+    name: 'point colours kept',
+    find: 'const Ke = (I ?? []).filter((It) => C.includes(It.name)), Fe =',
+    replace: 'const Ke = I ?? [], Fe =',
   },
   {
     // Hidden Transcript layer fetches nothing; deck.gl loads tiles of
-    // invisible layers too (l: layer visible)
+    // invisible layers too (c: layer visible)
     name: 'point hidden no fetch',
     find:
-      'getTileData: async (v) => {\n' +
-      '        const { index: G, signal: k, bbox: X, zoom: Y } = v,',
+      'getTileData: async (le) => {\n' +
+      '        const { index: Ee, signal: he, bbox: Ie, zoom: ce } = le,',
     replace:
-      'getTileData: async (v) => {\n' +
-      '        if (!l) return { src: { x: [], y: [], featureIndices: [] }, length: 0 };\n' +
-      '        const { index: G, signal: k, bbox: X, zoom: Y } = v,',
+      'getTileData: async (le) => {\n' +
+      '        if (!c) return { src: { x: [], y: [], featureIndices: [] }, length: 0 };\n' +
+      '        const { index: Ee, signal: he, bbox: Ie, zoom: ce } = le,',
   },
   {
     // Showing or hiding Transcript layer reloads its tiles
     name: 'point visibility reload',
     find:
-      'updateTriggers: {\n        getTileData: [\n          p,\n          d,\n' +
-      '          I,\n          C,\n          c,\n          m\n        ]',
+      'getTileData: [\n          M,\n          h,\n          A,\n          f,\n' +
+      '          d,\n          L,\n          u,\n          p\n        ]',
     replace:
-      'updateTriggers: {\n        getTileData: [\n          p,\n          d,\n' +
-      '          I,\n          C,\n          c,\n          m,\n          l\n        ]',
-  },
-  {
-    // Lookup rectangles past data's far edge clamp instead of throwing
-    // 'Rectangle out of bounds' (Vitessce's own TODO; het: max code value)
-    name: 'point rect clamp',
-    find:
-      '    Math.max(Math.floor((o - e) / s * het), 0),\n' +
-      '    Math.max(Math.floor((A - i) / a * het), 0)\n',
-    replace:
-      '    Math.min(Math.max(Math.floor((o - e) / s * het), 0), het),\n' +
-      '    Math.min(Math.max(Math.floor((A - i) / a * het), 0), het)\n',
-  },
-  {
-    // Morton code past last row group's max bisects to one past last index
-    // (l: row group count)
-    name: 'point row group clamp',
-    find:
-      '      return g;\n    },\n    meta: { queryClient: t, store: e }\n' +
-      '  });\n}\nasync function _er(',
-    replace:
-      '      return Math.min(g, l - 1);\n    },\n' +
-      '    meta: { queryClient: t, store: e }\n  });\n}\nasync function _er(',
+      'getTileData: [\n          M,\n          h,\n          A,\n          f,\n' +
+      '          d,\n          L,\n          u,\n          p,\n          c\n        ]',
   },
   {
     // Row-group min/max from footer statistics instead of downloading row
-    // group (o8: footers by part, vFe: row group load, i: column, r: index)
+    // group (vZ: footers by part, yve: row group load, r: column, i: index)
     name: 'row-group extents',
     find:
-      's = o.meta?.store, l = (await vFe({ queryClient: A, store: s }, n, r))' +
-      '.getChild(i);',
+      'a = o.meta?.store, c = (await yve({ queryClient: s, store: a }, n, i))' +
+      '.getChild(r);',
     replace:
-      's = o.meta?.store, gatewayExtent = gatewayRowGroupExtent(' +
-      'await o8({ queryClient: A, store: s }, n), i, r);\n' +
+      'a = o.meta?.store, gatewayExtent = gatewayRowGroupExtent(' +
+      'await vZ({ queryClient: s, store: a }, n), r, i);\n' +
       '      if (gatewayExtent) return gatewayExtent;\n' +
-      '      const l = (await vFe({ queryClient: A, store: s }, n, r))' +
-      '.getChild(i);',
+      '      const c = (await yve({ queryClient: s, store: a }, n, i))' +
+      '.getChild(r);',
   },
   {
-    // Transcript sub-rows only while layer is visible (`a`: per-feature rows,
-    // `Ce`: genes selected, `O`: layer visible)
+    // Transcript sub-rows only while layer is visible (`l`: per-feature rows,
+    // `Be`: genes selected, `d`: layer visible)
     name: 'point sub-rows visible',
-    find: 'a && Ce ? Le(Ur, { children: [F.map((ee) => _(Xmi, {',
-    replace: 'a && Ce && O ? Le(Ur, { children: [F.map((ee) => _(Xmi, {',
+    find: 'l && Be ? Le(kr, { children: [C.map((Ke) => H(RFr, {',
+    replace: 'l && Be && d ? Le(kr, { children: [C.map((Ke) => H(RFr, {',
   },
   {
     // Served data never changes: later views skip refetching shared queries
@@ -265,109 +228,136 @@ const PATCHES = [
     // Gene chips: raw selection setter, so Clear keeps colour encoding
     name: 'gene chips clear',
     find:
-      'setGeneSelection: be, setGeneFilter: b, setGeneHighlight: y, ' +
-      'enableMultiSelect: A,',
+      'setGeneSelection: ve, setGeneFilter: Q, setGeneHighlight: T, ' +
+      'enableMultiSelect: s,',
     replace:
-      'setGeneSelection: be, gatewayClearSelection: () => E(null), ' +
-      'setGeneFilter: b, setGeneHighlight: y, enableMultiSelect: A,',
+      'setGeneSelection: ve, gatewayClearSelection: () => _(null), ' +
+      'setGeneFilter: Q, setGeneHighlight: T, enableMultiSelect: s,',
   },
   {
-    // Gene chips between search box and table, which shrinks to fit (`A`:
-    // selection, `a`: list's setter, `l`: multi-select, `o`: labels)
+    // Gene chips between search box and table, which shrinks to fit (`s`:
+    // selection, `l`: list's setter, `c`: multi-select, `o`: labels)
     name: 'gene chips',
     find:
-      'onChange: p }), _(nmi, { columns: m, columnLabels: R, data: S, ' +
-      'hasColorEncoding: i, idKey: "key", selectedIds: A, onChange: f, ' +
-      'allowMultiple: l, allowUncheck: l, showTableHead: R.length > 1, ' +
-      'width: e, height: n - 34 })',
+      'onChange: b }), H(GOr, { columns: S, columnLabels: w, data: E, ' +
+      'hasColorEncoding: r, idKey: "key", selectedIds: s, onChange: B, ' +
+      'allowMultiple: c, allowUncheck: c, requireShiftForMultiSelect: u, ' +
+      'showTableHead: w.length > 1, width: e, height: n - 34 })',
     replace:
-      'onChange: p }), _(GatewayGeneChips, { enabled: l, selection: A, ' +
-      'setSelection: a, clearSelection: t.gatewayClearSelection, ' +
-      'labels: o, cleanId: hS }), _(nmi, { columns: m, columnLabels: R, ' +
-      'data: S, hasColorEncoding: i, idKey: "key", selectedIds: A, ' +
-      'onChange: f, allowMultiple: l, allowUncheck: l, ' +
-      'showTableHead: R.length > 1, width: e, ' +
-      'height: n - 34 - gatewayGeneChipsHeight(l, A) })',
+      'onChange: b }), H(GatewayGeneChips, { enabled: c, selection: s, ' +
+      'setSelection: l, clearSelection: t.gatewayClearSelection, ' +
+      'labels: o, cleanId: ZS }), H(GOr, { columns: S, columnLabels: w, ' +
+      'data: E, hasColorEncoding: r, idKey: "key", selectedIds: s, ' +
+      'onChange: B, allowMultiple: c, allowUncheck: c, ' +
+      'requireShiftForMultiSelect: u, showTableHead: w.length > 1, ' +
+      'width: e, height: n - 34 - gatewayGeneChipsHeight(c, s) })',
   },
   {
-    // Row click: toggle unless Shift, which keeps only that row (`a`:
-    // multi-select, `F`: Shift held, `B`: selection, `h`: its setter)
+    // Row click: toggle unless Shift, which keeps only that row (`l`:
+    // multi-select, `B`: Shift held, `m`: selection, `I`: its setter)
     name: 'click toggles',
-    find: '(J || l) && (!F && (J || !J && a && B.length > 1) ? h([Z])',
+    find: '(O || c) && (!B && (O || !O && l && m.length > 1) ? I([M])',
     replace:
-      '(J || l) && ((a ? F : !F) && (J || !J && a && B.length > 1) ? ' +
-      '(gatewayNoteSoloClick(a), h([Z]))',
+      '(O || c) && ((l ? B : !B) && (O || !O && l && m.length > 1) ? ' +
+      '(gatewayNoteSoloClick(l), I([M]))',
   },
   {
-    // Shift+click drops genes hidden by search too (`b`: hidden selected
-    // genes, `Q`: genes matching search)
+    // Shift+click drops genes hidden by search too (`Q`: hidden selected
+    // genes, `C`: genes matching search)
     name: 'solo click hidden genes',
-    find: 'const b = (A || []).filter((W) => !Q.includes(W)),',
+    find: 'const Q = (s || []).filter((O) => !C.includes(O)),',
     replace:
-      'const b = gatewayTakeSoloClick() ? [] : ' +
-      '(A || []).filter((W) => !Q.includes(W)),',
+      'const Q = gatewayTakeSoloClick() ? [] : ' +
+      '(s || []).filter((O) => !C.includes(O)),',
   },
   {
     // Set buttons: subscriber passes selection setter to sets manager
     name: 'set buttons setter',
-    find: 'onCheckLevel: Y, onNodeSetColor: ne,',
+    find: 'onCheckLevel: U, onNodeSetColor: Z,',
     replace:
-      'onCheckLevel: Y, gatewaySetObsSetSelection: F, onNodeSetColor: ne,',
+      'onCheckLevel: U, gatewaySetObsSetSelection: I, onNodeSetColor: Z,',
   },
   {
-    // Set buttons in toolbar (`n`: sets, `A`: selection, `S`: onCheckLevel)
+    // Set buttons in toolbar (`n`: sets, `s`: selection, `B`: onCheckLevel)
     name: 'set buttons',
     find:
-      '_("div", { className: he.setOperationButtons, children: _(VGn, { ' +
-      'onUnion: v, onIntersection: G, onComplement: k, operatable: u, ' +
-      'hasCheckedSetsToUnion: X, hasCheckedSetsToIntersect: Y, ' +
-      'hasCheckedSetsToComplement: L }) })',
+      'H("div", { className: me.setOperationButtons, children: H(c$n, { ' +
+      'onUnion: L, onIntersection: N, onComplement: F, operatable: g, ' +
+      'hasCheckedSetsToUnion: $, hasCheckedSetsToIntersect: U, ' +
+      'hasCheckedSetsToComplement: V }) })',
     replace:
-      'Le("div", { className: he.setOperationButtons, children: [' +
-      '_(GatewaySetButtons, { sets: n, selection: A, ' +
-      'onCheckLevel: S, setSelection: t.gatewaySetObsSetSelection }), ' +
-      '_(VGn, { onUnion: v, onIntersection: G, onComplement: k, ' +
-      'operatable: u, hasCheckedSetsToUnion: X, ' +
-      'hasCheckedSetsToIntersect: Y, hasCheckedSetsToComplement: L })] })',
+      'Le("div", { className: me.setOperationButtons, children: [' +
+      'H(GatewaySetButtons, { sets: n, selection: s, ' +
+      'onCheckLevel: B, setSelection: t.gatewaySetObsSetSelection }), ' +
+      'H(c$n, { onUnion: L, onIntersection: N, onComplement: F, ' +
+      'operatable: g, hasCheckedSetsToUnion: $, ' +
+      'hasCheckedSetsToIntersect: U, hasCheckedSetsToComplement: V })] })',
   },
   {
-    // Internals for gateway_views.js (Ps useLoaders, Pp useObsSetsData, js
-    // TitleInfo, ka useReady, Td useUrls, md mergeObsSets, xo view types)
+    // Internals for gateway_views.js (Ua useLoaders, Cb useObsSetsData, Ha
+    // TitleInfo, pl useReady, eg useUrls, qA mergeObsSets, Io view types)
     name: 'view internals',
-    find: 'export {\n  AUn as $,',
+    find: 'export {\n  SUt as $,',
     replace:
-      'export {\n  Ps as gatewayUseLoaders, Pp as gatewayUseObsSetsData, ' +
-      'js as GatewayTitleInfo, ka as gatewayUseReady, Td as gatewayUseUrls, ' +
-      'md as gatewayMergeObsSets, xo as gatewayComponentCoordinationTypes,\n' +
-      '  AUn as $,',
+      'export {\n  Ua as gatewayUseLoaders, Cb as gatewayUseObsSetsData, ' +
+      'Ha as GatewayTitleInfo, pl as gatewayUseReady, eg as gatewayUseUrls, ' +
+      'qA as gatewayMergeObsSets, Io as gatewayComponentCoordinationTypes,\n' +
+      '  SUt as $,',
   },
   {
-    // Auto-fill in beta spatial view (Xe: segmentation channel coordination)
-    name: 'auto-fill',
-    find: 'f, S, ie.SEGMENTATION_LAYER, ie.SEGMENTATION_CHANNEL), He = pl([',
+    // Scatterplot in tab reads scopes from props, as before Vitessce 4.1.1;
+    // its uid has no layout entry for Vitessce's lookup (qht: useViewMapping,
+    // Ga, fee: scope hooks, t: view props)
+    name: 'scatterplot tab scopes',
+    find: '] = qht(g), y = VN(), C = Y8(e);',
     replace:
-      'f, S, ie.SEGMENTATION_LAYER, ie.SEGMENTATION_CHANNEL), ' +
-      'gatewayAutoFillDone = useGatewayAutoFill(Xe), He = pl([',
+      '] = gatewayViewMapping(t, qht(g), Ga(t.coordinationScopes || {}), ' +
+      'fee(t.coordinationScopes || {}, t.coordinationScopesBy || {})), ' +
+      'y = VN(), C = Y8(e);',
+  },
+  {
+    // Auto-fill in beta spatial view (gt: segmentation channel coordination)
+    name: 'auto-fill',
+    find: 'S, w, X.SEGMENTATION_LAYER, X.SEGMENTATION_CHANNEL), vt = Fc([',
+    replace:
+      'S, w, X.SEGMENTATION_LAYER, X.SEGMENTATION_CHANNEL), ' +
+      'gatewayAutoFillDone = useGatewayAutoFill(gt), vt = Fc([',
   },
   {
     // Scale bar length from config's microns per unit, hidden without it
-    // (I$: Viv's ScaleBarLayer, r: 3D mode)
+    // (Wte: Viv's ScaleBarLayer, i: 3D mode)
     name: 'scale bar size',
     find:
-      'return !e || !n || !i || r ? null : new I$({\n' +
+      'return !e || !n || !r || i ? null : new Wte({\n' +
       '      id: "scalebar-layer",\n      unit: "um",\n      size: 1,\n',
     replace:
-      'return !e || !n || !i || r || !gatewayMicronsPerUnit() ? null : new I$({\n' +
+      'return !e || !n || !r || i || !gatewayMicronsPerUnit() ? null : new Wte({\n' +
       '      id: "scalebar-layer",\n      unit: "um",\n' +
       '      size: gatewayMicronsPerUnit(),\n',
   },
   {
-    // Scale bar dark on light box (Q, f, S: bar and end ticks, p: label)
+    // Scale bar dark on light box (y, C, B: bar and end ticks, E: label)
     name: 'scale bar colour',
-    find: 'return [Q, f, S, p];\n  }\n};\nI$.layerName = "ScaleBarLayer";',
+    find: 'return [y, C, B, E];\n  }\n};\nWte.layerName = "ScaleBarLayer";',
     replace:
-      'return gatewayScaleBarLayers([Q, f, S, p]);\n  }\n};\n' +
-      'I$.layerName = "ScaleBarLayer";',
+      'return gatewayScaleBarLayers([y, C, B, E]);\n  }\n};\n' +
+      'Wte.layerName = "ScaleBarLayer";',
+  },
+  {
+    // Layer controller rows keep slider beside label down to 300 px wide;
+    // Vitessce wraps below 450 px, wider than gateway's panel
+    name: 'layer rows inline',
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Vitessce's code
+    find: 'BFr = 450, kQe = `@container (max-width: ${BFr}px)`',
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Vitessce's code
+    replace: 'BFr = 300, kQe = `@container (max-width: ${BFr}px)`',
+  },
+  {
+    // Image layer header spacer follows 12-column grid as in 4.0.1; its 44 px
+    // minimum overflows gateway's panel and wraps expand button
+    name: 'layer header spacer',
+    find: 'SFr = { flexShrink: 0, minWidth: "44px" }',
+    replace: 'SFr = {}',
   },
 ];
 
@@ -391,12 +381,12 @@ function patchVitessce() {
       }
       if (patched === code) return null;
       const names =
-        'useGatewayAutoFill, gatewayDotPlotHeight, gatewayForgetOnReject, ' +
-        'gatewayGeneMappingUrl, gatewayParquetWasmUrl, useGatewayPointColours, ' +
+        'useGatewayAutoFill, gatewayDotPlotHeight, gatewayGeneMappingUrl, ' +
+        'gatewayParquetWasmUrl, useGatewayPointColours, ' +
         'GatewayGeneChips, gatewayGeneChipsHeight, GatewaySetButtons, ' +
         'gatewayNoteSoloClick, gatewayTakeSoloClick, gatewayRowGroupExtent, ' +
         'gatewayMicronsPerUnit, gatewayScaleBarLayers, gatewaySetColourIndex, ' +
-        'gatewayCompleteSetColours';
+        'gatewayCompleteSetColours, gatewayViewMapping';
       const header = `import { ${names} } from ${JSON.stringify(PATCH_MODULE)};\n`;
       return { code: header + patched, map: null };
     },
@@ -413,7 +403,7 @@ function patchVitessce() {
 // Chunk holding Vitessce's internals; same module as 'vitessce' imports, so
 // one React context. Name changes with Vitessce version
 const VITESSCE_CHUNK = fileURLToPath(
-  new URL('./node_modules/vitessce/dist/index-CDVgyDq2.js', import.meta.url),
+  new URL('./node_modules/vitessce/dist/index-BL5KKRfQ.js', import.meta.url),
 );
 
 export default defineConfig({

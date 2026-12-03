@@ -1,5 +1,5 @@
-import { S as e } from "./index-CDVgyDq2-WsDkulZ2.js";
-//#region node_modules/vitessce/dist/jpeg-f5LgOrOW.js
+import { g as e } from "./index-BL5KKRfQ-CPrdY855.js";
+//#region node_modules/vitessce/dist/jpeg-CdzE0ptp.js
 var t = new Int32Array([
 	0,
 	1,

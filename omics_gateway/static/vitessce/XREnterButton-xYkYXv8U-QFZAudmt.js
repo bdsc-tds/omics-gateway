@@ -1,7 +1,7 @@
-import { Ct as e, Ot as t, _t as n } from "./index-CDVgyDq2-WsDkulZ2.js";
-import { t as r } from "./xrStore-BC7o4upD-JJCEEO3M.js";
-//#region node_modules/vitessce/dist/XREnterButton-CLRf7k6e.js
-var i = n(), a = /* @__PURE__ */ t(e(), 1);
+import { X as e, nt as t, st as n } from "./index-BL5KKRfQ-CPrdY855.js";
+import { t as r } from "./xrStore-DM7jT_t7-CLm9eLgD.js";
+//#region node_modules/vitessce/dist/XREnterButton-xYkYXv8U.js
+var i = e(), a = /* @__PURE__ */ n(t(), 1);
 function o() {
 	let [e, t] = (0, a.useState)(!1), [n, o] = (0, a.useState)(!1);
 	return (0, a.useEffect)(() => {
@@ -11,15 +11,15 @@ function o() {
 		}).catch(() => {}), () => {
 			e = !0;
 		};
-	}, []), (0, a.useEffect)(() => r.subscribe((e) => {
+	}, []), (0, a.useEffect)(() => r().subscribe((e) => {
 		o(e.session != null);
 	}), []), e ? (0, i.jsx)("button", {
 		type: "button",
 		onClick: () => {
 			if (n) {
-				let { session: e } = r.getState();
+				let { session: e } = r().getState();
 				e && e.end();
-			} else r.enterAR();
+			} else r().enterAR();
 		},
 		style: {
 			border: "1px solid white",

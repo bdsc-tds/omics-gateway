@@ -1,5 +1,5 @@
-import { S as e } from "./index-CDVgyDq2-WsDkulZ2.js";
-//#region node_modules/vitessce/dist/packbits-rgkGAV4R.js
+import { g as e } from "./index-BL5KKRfQ-CPrdY855.js";
+//#region node_modules/vitessce/dist/packbits-D3Iz22kM.js
 var t = class extends e {
 	decodeBlock(e) {
 		let t = new DataView(e), n = [];
