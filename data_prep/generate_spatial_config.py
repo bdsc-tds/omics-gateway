@@ -1495,11 +1495,12 @@ def generate_config(
             os.path.join(zarr_path, 'tables', 'table'), paths['obs_set_cols']
         )
         # Viewer's sample switch lists study config and every sample, in
-        # title bar of panel named here
+        # title bar of panel named here; both panels sit in second column,
+        # so switch stays in place between study and samples
         if config_label is not None:
             options['sample'] = config_label
             options['samples'] = sample_configs
-            options['switchTitle'] = 'UMAP' if study else 'Spatial'
+            options['switchTitle'] = 'UMAP by Sample' if study else 'Spatial'
     if options:
         config['gatewayOptions'] = options
     drop_extra_segmentation_table_paths(config, extra_file_uids)
