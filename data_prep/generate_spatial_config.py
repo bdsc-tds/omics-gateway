@@ -1494,6 +1494,11 @@ def generate_config(
         options['setOrder'] = read_set_order(
             os.path.join(zarr_path, 'tables', 'table'), paths['obs_set_cols']
         )
+        # Sets this config's table holds: sample switch drops carried sets
+        # missing here, which legends would otherwise list
+        options['presentSets'] = read_set_order(
+            os.path.join(zarr_path, table_path), paths['obs_set_cols']
+        )
         # Viewer's sample switch lists study config and every sample, in
         # title bar of panel named here; both panels sit in second column,
         # so switch stays in place between study and samples
