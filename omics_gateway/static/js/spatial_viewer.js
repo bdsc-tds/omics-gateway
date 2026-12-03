@@ -305,7 +305,11 @@
         Object.keys(channels).forEach((layer) => {
           values[layer] = {};
           Object.keys(channels[layer]).forEach((channel) => {
-            const hasTree = !!trees[layer]?.[channel];
+            // Vitessce 4.2.2 builds quadtrees lazily, on first selection
+            const lazy = typeof this.getObsSegmentationsQuadTree === 'function';
+            const hasTree = !!(lazy
+              ? this.getObsSegmentationsQuadTree(layer, channel)
+              : trees[layer]?.[channel]);
             values[layer][channel] = Object.assign(
               {},
               channels[layer][channel],
