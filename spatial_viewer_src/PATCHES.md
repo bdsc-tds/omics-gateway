@@ -29,6 +29,8 @@ The build patches Vitessce's prebuilt code as it reads it. Each patch in `vite.c
 * **point sub-rows visible**: the per-gene rows under *Transcript* in the layer controller appear only while the Transcript layer is visible. Search for `Toggle visibility of unselected points`.
 * **scale bar size**: Vitessce's spatial view labels one unit of the image as 1 µm, but the gateway's stores measure in image pixels. The bar now takes its scale from the config's `gatewayOptions.micronsPerUnit`, which `data_prep/generate_spatial_config.py` writes and `main.js` removes before Vitessce reads the config; without it the bar is hidden rather than wrong. Search for `scalebar-layer`.
 * **scale bar colour**: the bar is drawn black on a translucent white box, instead of light grey on nothing, so it reads on fluorescence and H&E images alike. Search for `"ScaleBarLayer"`, with its quotes.
+* **layer rows inline**: since Vitessce 4.2.2 a layer controller row narrower than 450 px puts its slider on a line of its own, which the gateway's Spatial Layers panel always is, doubling the panel's height; rows now keep the slider beside the label down to 300 px. Search for `@container (max-width`.
+* **layer header spacer**: the empty cell in the image layer's header, new in 4.2.2, keeps at least 44 px, more than a column of the gateway's panel, so the row overflowed and the expand button wrapped onto a line of its own; without the minimum the header follows the 12-column grid of 4.0.1 and lines up with the other layers. Search for `minWidth: "44px"`.
 
 ## Interaction
 

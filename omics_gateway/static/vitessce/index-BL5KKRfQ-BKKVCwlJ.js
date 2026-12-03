@@ -145959,9 +145959,9 @@ async function CTn(e) {
 	if (!t) throw Error(`Unknown compression method identifier: ${e.Compression}`);
 	return new (await (t()))(e);
 }
-iI([void 0, 1], () => import("./raw-w7TePRXB-B6mbnJ40.js").then((e) => e.default)), iI(5, () => import("./lzw-DAUWrBuT-CiK_JFKb.js").then((e) => e.default)), iI(6, () => {
+iI([void 0, 1], () => import("./raw-w7TePRXB-BWhsyctk.js").then((e) => e.default)), iI(5, () => import("./lzw-DAUWrBuT-DzldV2z-.js").then((e) => e.default)), iI(6, () => {
 	throw Error("old style JPEG compression is not supported.");
-}), iI(7, () => import("./jpeg-CdzE0ptp-DgX7WTI3.js").then((e) => e.default)), iI([8, 32946], () => import("./deflate-BzALa-XV-BevcJFMI.js").then((e) => e.default)), iI(32773, () => import("./packbits-D3Iz22kM-Dqs6rIIo.js").then((e) => e.default)), iI(34887, () => import("./lerc-DxJcoJmk-CdbCYD8o.js").then(async (e) => (await e.zstd.init(), e)).then((e) => e.default)), iI(50001, () => import("./webimage-DS-xxFEP-BxspLU2j.js").then((e) => e.default));
+}), iI(7, () => import("./jpeg-CdzE0ptp-Cw11XVH7.js").then((e) => e.default)), iI([8, 32946], () => import("./deflate-BzALa-XV-DH06LQbX.js").then((e) => e.default)), iI(32773, () => import("./packbits-D3Iz22kM-BhCbWu6-.js").then((e) => e.default)), iI(34887, () => import("./lerc-DxJcoJmk-Ca00J10q.js").then(async (e) => (await e.zstd.init(), e)).then((e) => e.default)), iI(50001, () => import("./webimage-DS-xxFEP-D_p2Avfb.js").then((e) => e.default));
 function aI(e, t, n, r = 1) {
 	return new (Object.getPrototypeOf(e)).constructor(t * n * r);
 }
@@ -177581,7 +177581,7 @@ var EXn = class extends W.Component {
 		return e ? n : t;
 	}
 }, DXn = W.lazy(async () => {
-	let { SpatialWrapper: e } = await import("./spatial-three-CIvrXm6o-D2xt4tED.js").then((e) => e.i).then((e) => e.a);
+	let { SpatialWrapper: e } = await import("./spatial-three-CIvrXm6o-BnZg1hXz.js").then((e) => e.i).then((e) => e.a);
 	return { default: e };
 }), OXn = W.forwardRef((e, t) => (0, G.jsx)("div", {
 	ref: t,
@@ -177597,7 +177597,7 @@ var EXn = class extends W.Component {
 		})
 	})
 })), kXn = W.lazy(async () => {
-	let { SpatialWrapper: e } = await import("./spatial-accelerated-CQFSvutM-DonwhKtm.js");
+	let { SpatialWrapper: e } = await import("./spatial-accelerated-CQFSvutM-C9rRyXno.js");
 	return { default: e };
 }), AXn = W.forwardRef((e, t) => (0, G.jsx)("div", {
 	ref: t,
@@ -185272,7 +185272,7 @@ var YU = rl()(() => ({
 	menuItem: { paddingRight: "8px" },
 	menuItemSlider: {},
 	menuItemCheckbox: { padding: "4px" }
-})), X1n = "@container (max-width: 450px)", XU = { containerType: "inline-size" }, ZU = { [X1n]: {
+})), X1n = "@container (max-width: 300px)", XU = { containerType: "inline-size" }, ZU = { [X1n]: {
 	width: "100%",
 	order: 1,
 	paddingLeft: "12px",
@@ -185284,10 +185284,7 @@ var YU = rl()(() => ({
 	width: "auto",
 	flexGrow: 0,
 	flexShrink: 0
-} }, Z1n = {
-	flexShrink: 0,
-	minWidth: "44px"
-}, Q1n = rl()(() => ({
+} }, Z1n = {}, Q1n = rl()(() => ({
 	colorPickerPaper: {
 		overflow: "hidden",
 		"& > ul": { padding: 0 }
@@ -191394,7 +191391,7 @@ o4n({
 	config: q3n.config
 }, { pluginType: "dataFetcher" });
 var Z3n = W.lazy(async () => {
-	let { HiGlassComponent: e } = await import("./higlass-D5cb0gLf-CJr1djee.js");
+	let { HiGlassComponent: e } = await import("./higlass-D5cb0gLf-Fwp1e6oq.js");
 	return { default: e };
 }), HW = 800;
 function Q3n(e, t) {
@@ -194025,7 +194022,7 @@ function c6n(e) {
 		parentClassName: t.neuroglancerWrapper
 	})] });
 }
-var l6n = W.lazy(() => import("./ReactNeuroglancer-ekECc1NK-Bf1OJ7Rh.js"));
+var l6n = W.lazy(() => import("./ReactNeuroglancer-ekECc1NK-UNuU1tQ4.js"));
 function u6n(e, t) {
 	let { pickedAnnotationLayer: n, pickedRenderLayer: r } = t;
 	for (let t of e.layerManager.managedLayers) {

@@ -1,4 +1,4 @@
-import { r as e } from "./spatial-three-CIvrXm6o-D2xt4tED.js";
+import { r as e } from "./spatial-three-CIvrXm6o-BnZg1hXz.js";
 //#region node_modules/vitessce/dist/xrStore-DM7jT_t7.js
 var t = null;
 function n() {

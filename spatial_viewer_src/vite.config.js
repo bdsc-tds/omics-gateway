@@ -336,6 +336,22 @@ const PATCHES = [
       'return gatewayScaleBarLayers([y, C, B, E]);\n  }\n};\n' +
       'Wte.layerName = "ScaleBarLayer";',
   },
+  {
+    // Layer controller rows keep slider beside label down to 300 px wide;
+    // Vitessce wraps below 450 px, wider than gateway's panel
+    name: 'layer rows inline',
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Vitessce's code
+    find: 'BFr = 450, kQe = `@container (max-width: ${BFr}px)`',
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Vitessce's code
+    replace: 'BFr = 300, kQe = `@container (max-width: ${BFr}px)`',
+  },
+  {
+    // Image layer header spacer follows 12-column grid as in 4.0.1; its 44 px
+    // minimum overflows gateway's panel and wraps expand button
+    name: 'layer header spacer',
+    find: 'SFr = { flexShrink: 0, minWidth: "44px" }',
+    replace: 'SFr = {}',
+  },
 ];
 
 // Function to apply PATCHES to Vitessce's prebuilt bundle
