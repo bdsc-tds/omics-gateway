@@ -253,24 +253,6 @@ const PATCHES = [
       'width: e, height: n - 34 - gatewayGeneChipsHeight(c, s) })',
   },
   {
-    // Row click: toggle unless Shift, which keeps only that row (`l`:
-    // multi-select, `B`: Shift held, `m`: selection, `I`: its setter)
-    name: 'click toggles',
-    find: '(O || c) && (!B && (O || !O && l && m.length > 1) ? I([M])',
-    replace:
-      '(O || c) && ((l ? B : !B) && (O || !O && l && m.length > 1) ? ' +
-      '(gatewayNoteSoloClick(l), I([M]))',
-  },
-  {
-    // Shift+click drops genes hidden by search too (`Q`: hidden selected
-    // genes, `C`: genes matching search)
-    name: 'solo click hidden genes',
-    find: 'const Q = (s || []).filter((O) => !C.includes(O)),',
-    replace:
-      'const Q = gatewayTakeSoloClick() ? [] : ' +
-      '(s || []).filter((O) => !C.includes(O)),',
-  },
-  {
     // Set buttons: subscriber passes selection setter to sets manager
     name: 'set buttons setter',
     find: 'onCheckLevel: U, onNodeSetColor: Z,',
@@ -384,7 +366,7 @@ function patchVitessce() {
         'useGatewayAutoFill, gatewayDotPlotHeight, gatewayGeneMappingUrl, ' +
         'gatewayParquetWasmUrl, useGatewayPointColours, ' +
         'GatewayGeneChips, gatewayGeneChipsHeight, GatewaySetButtons, ' +
-        'gatewayNoteSoloClick, gatewayTakeSoloClick, gatewayRowGroupExtent, ' +
+        'gatewayRowGroupExtent, ' +
         'gatewayMicronsPerUnit, gatewayScaleBarLayers, gatewaySetColourIndex, ' +
         'gatewayCompleteSetColours, gatewayViewMapping';
       const header = `import { ${names} } from ${JSON.stringify(PATCH_MODULE)};\n`;
