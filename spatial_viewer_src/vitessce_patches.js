@@ -29,9 +29,6 @@
  * ticked set, as clicking its name does) and None, which Vitessce has no
  * gesture for.
  *
- * Click toggles: plain click on multi-select list row adds or removes it,
- * Shift+click keeps only that row, genes hidden by search included.
- *
  * Row-group extents: to find row groups covering transcript tile, Vitessce
  * bisects them, downloading each probed row group whole for its first and
  * last Morton code, one after another. Same min/max sit in Parquet footer
@@ -260,20 +257,6 @@ function showsGeneChips(enabled, selection) {
 // Height taken from gene list's table by chip row
 export function gatewayGeneChipsHeight(enabled, selection) {
   return showsGeneChips(enabled, selection) ? GENE_CHIPS_HEIGHT : 0;
-}
-
-// Set by Shift+click, read once by gene list, which otherwise keeps
-// selected genes hidden by search
-let soloClickPending = false;
-
-export function gatewayNoteSoloClick(isSolo) {
-  soloClickPending = isSolo;
-}
-
-export function gatewayTakeSoloClick() {
-  const pending = soloClickPending;
-  soloClickPending = false;
-  return pending;
 }
 
 // Selected genes as chips; x uses list's own setter, Clear one that leaves

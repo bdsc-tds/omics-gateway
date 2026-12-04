@@ -1098,9 +1098,11 @@ def generate_config(
     # Worded like violin plot's "Expression by Cell Set", which follows obsType
     dot_plot.set_props(title=f'Mean Expression by {obs_type.capitalize()} Set')
     feature_list = vc.add_view('featureList', dataset=dataset)
-    # Shift-click enables multi-gene selection with distinct transcript colours
-    # Defaults false for single-select behavior and no deselection
-    feature_list.set_props(enableMultiSelect=True)
+    # Multi-gene selection with distinct transcript colours; plain click adds
+    # or removes gene instead of replacing selection unless Shift held
+    feature_list.set_props(
+        enableMultiSelect=True, requireShiftForMultiSelect=False
+    )
     distribution = vc.add_view(
         'obsSetFeatureValueDistribution', dataset=dataset
     )
