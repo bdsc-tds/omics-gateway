@@ -145951,9 +145951,9 @@ async function bTn(e) {
 	if (!t) throw Error(`Unknown compression method identifier: ${e.Compression}`);
 	return new (await (t()))(e);
 }
-iI([void 0, 1], () => import("./raw-w7TePRXB-BVPUVI6U.js").then((e) => e.default)), iI(5, () => import("./lzw-DAUWrBuT-BEboZ3Wi.js").then((e) => e.default)), iI(6, () => {
+iI([void 0, 1], () => import("./raw-w7TePRXB-DjD7uaK4.js").then((e) => e.default)), iI(5, () => import("./lzw-DAUWrBuT-tpc-3D7D.js").then((e) => e.default)), iI(6, () => {
 	throw Error("old style JPEG compression is not supported.");
-}), iI(7, () => import("./jpeg-CdzE0ptp-DvKyfpUh.js").then((e) => e.default)), iI([8, 32946], () => import("./deflate-BzALa-XV-CbvAInUk.js").then((e) => e.default)), iI(32773, () => import("./packbits-D3Iz22kM-BcEQY_vJ.js").then((e) => e.default)), iI(34887, () => import("./lerc-DxJcoJmk-wgkafHvF.js").then(async (e) => (await e.zstd.init(), e)).then((e) => e.default)), iI(50001, () => import("./webimage-DS-xxFEP-DT7Xsdnm.js").then((e) => e.default));
+}), iI(7, () => import("./jpeg-CdzE0ptp-kwQs_JTv.js").then((e) => e.default)), iI([8, 32946], () => import("./deflate-BzALa-XV-CzHZAV4m.js").then((e) => e.default)), iI(32773, () => import("./packbits-D3Iz22kM-U7Y90Lm3.js").then((e) => e.default)), iI(34887, () => import("./lerc-DxJcoJmk-B2N5x4xB.js").then(async (e) => (await e.zstd.init(), e)).then((e) => e.default)), iI(50001, () => import("./webimage-DS-xxFEP-BZhJvurp.js").then((e) => e.default));
 function aI(e, t, n, r = 1) {
 	return new (Object.getPrototypeOf(e)).constructor(t * n * r);
 }
@@ -165212,7 +165212,7 @@ function gV(e) {
 			});
 		}
 		let d = u && u.length >= 1 && !te ? u.map((e) => m?.get(e) || m?.get(yn(e)) || e) : null, f = "";
-		f = F === "first" ? d?.[0] : F === "last" ? d?.at(-1) : typeof F == "number" ? d?.[F] : F === "sum" ? Array.isArray(u) && u.length === 1 ? d?.[0] : "Sum of features" : F === "mean" ? Array.isArray(u) && u.length === 1 ? d?.[0] : "Mean of features" : d?.[0];
+		f = F === "first" ? d?.[0] : F === "last" ? d?.at(-1) : typeof F == "number" ? d?.[F] : F === "sum" ? Array.isArray(u) && u.length === 1 ? d?.[0] : "Sum of features" : F === "mean" ? Array.isArray(u) && u.length === 1 ? d?.[0] : "Mean of features" : F === "difference" && d?.length === 2 ? d.join(" - ") : d?.[0];
 		let p = IUn(w ?? null, F ?? null), v = p ? `${f} (${Math.round(p * 100)}% NaN)` : f, y = c && v || gn(s ?? null), S = k ? H : y, E = k ? y : null, D = E !== null;
 		!a && !ne && (i.append("text").attr("text-anchor", D ? "start" : "end").attr("dominant-baseline", "hanging").attr("x", D ? 0 : T - 4).attr("y", 0).text(S ?? "").style("font-size", "10px").style("fill", t), D && i.append("text").attr("text-anchor", "end").attr("dominant-baseline", "hanging").attr("x", T - 5).attr("y", 18).text(E ?? "").style("font-size", "9px").style("fill", t));
 	}, [
@@ -165834,7 +165834,7 @@ function UUn(e) {
 				setFeatureValueColormapRange: Ve,
 				obsSetSelection: P,
 				obsSetColor: F,
-				extent: jn,
+				extent: jn?.[0],
 				missing: Mn,
 				pointsVisible: ce,
 				contoursVisible: le,
@@ -177573,7 +177573,7 @@ var CXn = class extends U.Component {
 		return e ? n : t;
 	}
 }, wXn = U.lazy(async () => {
-	let { SpatialWrapper: e } = await import("./spatial-three-CIvrXm6o-xz-pJuqa.js").then((e) => e.i).then((e) => e.a);
+	let { SpatialWrapper: e } = await import("./spatial-three-CIvrXm6o-BjkXE2mm.js").then((e) => e.i).then((e) => e.a);
 	return { default: e };
 }), TXn = U.forwardRef((e, t) => (0, W.jsx)("div", {
 	ref: t,
@@ -177589,7 +177589,7 @@ var CXn = class extends U.Component {
 		})
 	})
 })), EXn = U.lazy(async () => {
-	let { SpatialWrapper: e } = await import("./spatial-accelerated-CQFSvutM-BugK3vmI.js");
+	let { SpatialWrapper: e } = await import("./spatial-accelerated-CQFSvutM-zQclctu9.js");
 	return { default: e };
 }), DXn = U.forwardRef((e, t) => (0, W.jsx)("div", {
 	ref: t,
@@ -191383,7 +191383,7 @@ r4n({
 	config: W3n.config
 }, { pluginType: "dataFetcher" });
 var J3n = U.lazy(async () => {
-	let { HiGlassComponent: e } = await import("./higlass-D5cb0gLf-nE4cU7wN.js");
+	let { HiGlassComponent: e } = await import("./higlass-D5cb0gLf-BttT0iMD.js");
 	return { default: e };
 }), HW = 800;
 function Y3n(e, t) {
@@ -194014,7 +194014,7 @@ function a6n(e) {
 		parentClassName: t.neuroglancerWrapper
 	})] });
 }
-var o6n = U.lazy(() => import("./ReactNeuroglancer-ekECc1NK-B4CiLlUA.js"));
+var o6n = U.lazy(() => import("./ReactNeuroglancer-ekECc1NK-e8JepeLM.js"));
 function s6n(e, t) {
 	let { pickedAnnotationLayer: n, pickedRenderLayer: r } = t;
 	for (let t of e.layerManager.managedLayers) {
