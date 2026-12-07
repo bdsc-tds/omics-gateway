@@ -89,6 +89,22 @@ const PATCHES = [
     replace: '    obsSetSelection: F,\n    obsSetColor: $,\n    extent: Ec,',
   },
   {
+    // Scatterplot aggregates genes before taking extents, so its legend must
+    // get one extent, as spatial legends do (Ec: extents); after set legend
+    name: 'scatterplot legend extent',
+    find: '    extent: Ec,\n    missing: ja,',
+    replace: '    extent: Ec?.[0],\n    missing: ja,',
+  },
+  {
+    // Legend titled difference of two genes with first one ($: strategy, Ke:
+    // gene labels)
+    name: 'legend difference title',
+    find: ': Fe = "Mean of features" : Fe = Ke?.[0];',
+    replace:
+      ': Fe = "Mean of features" : $ === "difference" && Ke?.length === 2' +
+      ' ? Fe = Ke.join(" - ") : Fe = Ke?.[0];',
+  },
+  {
     // View prop hiding pointer and lasso tools, which scatterplot does not
     // pass on (t: view props)
     name: 'scatterplot hide tools',

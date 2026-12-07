@@ -1,4 +1,4 @@
-import { g as e } from "./index-BL5KKRfQ-DFt01F8X.js";
+import { g as e } from "./index-BL5KKRfQ-DBUgoiez.js";
 //#region node_modules/vitessce/dist/webimage-DS-xxFEP.js
 var t = class extends e {
 	constructor() {
