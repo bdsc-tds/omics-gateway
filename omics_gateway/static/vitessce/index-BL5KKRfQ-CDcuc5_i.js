@@ -2222,7 +2222,7 @@ function Fe(e) {
 		}
 	});
 }
-var Ie = 30, Le = {
+var Ie = 39, Le = {
 	display: "inline-flex",
 	alignItems: "center",
 	flex: "0 0 auto",
@@ -2274,12 +2274,14 @@ function Ve({ enabled: e, selection: t, setSelection: n, clearSelection: r, labe
 	}, "Clear");
 	return (0, U.createElement)("div", { style: {
 		display: "flex",
-		alignItems: "center",
+		alignItems: "flex-start",
 		height: Ie,
 		overflowX: "auto",
+		overflowY: "hidden",
+		scrollbarWidth: "thin",
 		whiteSpace: "nowrap",
 		boxSizing: "border-box",
-		padding: "0 4px"
+		padding: "4px 4px 0"
 	} }, s, ...o);
 }
 var He = {
@@ -145951,9 +145953,9 @@ async function bTn(e) {
 	if (!t) throw Error(`Unknown compression method identifier: ${e.Compression}`);
 	return new (await (t()))(e);
 }
-iI([void 0, 1], () => import("./raw-w7TePRXB-DjD7uaK4.js").then((e) => e.default)), iI(5, () => import("./lzw-DAUWrBuT-tpc-3D7D.js").then((e) => e.default)), iI(6, () => {
+iI([void 0, 1], () => import("./raw-w7TePRXB-B-urrecm.js").then((e) => e.default)), iI(5, () => import("./lzw-DAUWrBuT-uWqTj967.js").then((e) => e.default)), iI(6, () => {
 	throw Error("old style JPEG compression is not supported.");
-}), iI(7, () => import("./jpeg-CdzE0ptp-kwQs_JTv.js").then((e) => e.default)), iI([8, 32946], () => import("./deflate-BzALa-XV-CzHZAV4m.js").then((e) => e.default)), iI(32773, () => import("./packbits-D3Iz22kM-U7Y90Lm3.js").then((e) => e.default)), iI(34887, () => import("./lerc-DxJcoJmk-B2N5x4xB.js").then(async (e) => (await e.zstd.init(), e)).then((e) => e.default)), iI(50001, () => import("./webimage-DS-xxFEP-BZhJvurp.js").then((e) => e.default));
+}), iI(7, () => import("./jpeg-CdzE0ptp-HYuQAI9T.js").then((e) => e.default)), iI([8, 32946], () => import("./deflate-BzALa-XV-Ch-3BPO4.js").then((e) => e.default)), iI(32773, () => import("./packbits-D3Iz22kM-Ct5BEQn9.js").then((e) => e.default)), iI(34887, () => import("./lerc-DxJcoJmk-BOU_xpx6.js").then(async (e) => (await e.zstd.init(), e)).then((e) => e.default)), iI(50001, () => import("./webimage-DS-xxFEP-BkwbCZUQ.js").then((e) => e.default));
 function aI(e, t, n, r = 1) {
 	return new (Object.getPrototypeOf(e)).constructor(t * n * r);
 }
@@ -177573,7 +177575,7 @@ var CXn = class extends U.Component {
 		return e ? n : t;
 	}
 }, wXn = U.lazy(async () => {
-	let { SpatialWrapper: e } = await import("./spatial-three-CIvrXm6o-BjkXE2mm.js").then((e) => e.i).then((e) => e.a);
+	let { SpatialWrapper: e } = await import("./spatial-three-CIvrXm6o-rTJL7Oda.js").then((e) => e.i).then((e) => e.a);
 	return { default: e };
 }), TXn = U.forwardRef((e, t) => (0, W.jsx)("div", {
 	ref: t,
@@ -177589,7 +177591,7 @@ var CXn = class extends U.Component {
 		})
 	})
 })), EXn = U.lazy(async () => {
-	let { SpatialWrapper: e } = await import("./spatial-accelerated-CQFSvutM-zQclctu9.js");
+	let { SpatialWrapper: e } = await import("./spatial-accelerated-CQFSvutM-DgqkB6Vp.js");
 	return { default: e };
 }), DXn = U.forwardRef((e, t) => (0, W.jsx)("div", {
 	ref: t,
@@ -191383,7 +191385,7 @@ r4n({
 	config: W3n.config
 }, { pluginType: "dataFetcher" });
 var J3n = U.lazy(async () => {
-	let { HiGlassComponent: e } = await import("./higlass-D5cb0gLf-BttT0iMD.js");
+	let { HiGlassComponent: e } = await import("./higlass-D5cb0gLf-DoR7CKxm.js");
 	return { default: e };
 }), HW = 800;
 function Y3n(e, t) {
@@ -194014,7 +194016,7 @@ function a6n(e) {
 		parentClassName: t.neuroglancerWrapper
 	})] });
 }
-var o6n = U.lazy(() => import("./ReactNeuroglancer-ekECc1NK-e8JepeLM.js"));
+var o6n = U.lazy(() => import("./ReactNeuroglancer-ekECc1NK-B75GsKjQ.js"));
 function s6n(e, t) {
 	let { pickedAnnotationLayer: n, pickedRenderLayer: r } = t;
 	for (let t of e.layerManager.managedLayers) {
