@@ -346,12 +346,13 @@ def write_metric_values(table_dir, metric_cols, out_path):
 # Function to list each set column's values in Vitessce's palette order
 def read_set_order(table_dir, set_cols):
     """
-    List values present in each set column, sorted as Vitessce sorts them.
+    List values present in each set column, in Vitessce's palette order.
 
     Vitessce gives each set palette colour of its position among values
-    present in table, so set missing from one sample shifts later sets'
-    colours there. Read from merged table, this order lets viewer page give
-    each set same colour in every sample's config.
+    present in table: category order for categorical columns, sorted names
+    otherwise. Set missing from one sample thus shifts later sets' colours
+    there. Read from merged table, this order lets viewer page give each set
+    same colour in every sample's config.
 
     Parameters:
     -----------
@@ -371,8 +372,15 @@ def read_set_order(table_dir, set_cols):
             zarr.open_group(os.path.join(table_dir, 'obs', col), mode='r')
         )
         # Missing values belong to no set in Vitessce
-        present = pd.Series(values).dropna().astype(str).unique()
-        order[col.replace('_', ' ').title()] = sorted(present)
+        present = pd.Series(values).dropna()
+        name = col.replace('_', ' ').title()
+        if isinstance(present.dtype, pd.CategoricalDtype):
+            used = set(present.unique())
+            order[name] = [
+                str(value) for value in present.cat.categories if value in used
+            ]
+        else:
+            order[name] = sorted(present.astype(str).unique())
 
     return order
 
