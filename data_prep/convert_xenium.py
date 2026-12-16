@@ -73,6 +73,7 @@ from spatial_common import (
     add_genes_detected,
     add_set_columns,
     downcast_int64_obs,
+    natural_set_categorical,
     normalise_string_dtypes,
     peak_rss_gb,
     quarter_turn_matrix,
@@ -147,7 +148,7 @@ def add_cell_types(table, csv_path):
     """
     types = pd.read_csv(csv_path).set_index('cell_id')['group']
     mapped = table.obs['cell_id'].map(types).fillna('Unassigned')
-    table.obs['cell_type'] = pd.Categorical(mapped)
+    table.obs['cell_type'] = natural_set_categorical(mapped)
 
     return int((mapped == 'Unassigned').sum())
 
