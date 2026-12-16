@@ -73,6 +73,21 @@ const PATCHES = [
       'xl[gatewaySetColourIndex(s, o.name, c) % xl.length];',
   },
   {
+    // Set lists in data prep's order instead of plain text sort, from
+    // categorical codes (o: categories, c: categories present)
+    name: 'set order',
+    find: 'const A = o.filter((h, p) => c[p]).sort();',
+    replace: 'const A = o.filter((h, p) => c[p]).sort(gatewaySetNameCompare);',
+  },
+  {
+    // Same for set lists read as strings (s: label per cell)
+    name: 'set order strings',
+    find: 'f = Array.from(new Set(A ? s.filter((g) => !Jme(g)) : s)).sort();',
+    replace:
+      'f = Array.from(new Set(A ? s.filter((g) => !Jme(g)) : s))' +
+      '.sort(gatewaySetNameCompare);',
+  },
+  {
     // Carried set colours completed by loader's for sets they lack (r:
     // coordination type, n: current values, i: loader's value)
     name: 'set colours complete',
@@ -384,7 +399,7 @@ function patchVitessce() {
         'GatewayGeneChips, gatewayGeneChipsHeight, GatewaySetButtons, ' +
         'gatewayRowGroupExtent, ' +
         'gatewayMicronsPerUnit, gatewayScaleBarLayers, gatewaySetColourIndex, ' +
-        'gatewayCompleteSetColours, gatewayViewMapping';
+        'gatewayCompleteSetColours, gatewaySetNameCompare, gatewayViewMapping';
       const header = `import { ${names} } from ${JSON.stringify(PATCH_MODULE)};\n`;
       return { code: header + patched, map: null };
     },

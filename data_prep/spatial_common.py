@@ -381,7 +381,8 @@ def natural_sort_key(label):
     Split label into text and integer parts for natural sorting.
 
     Keeps 'Cluster 10' after 'Cluster 9', where plain string sort puts it
-    after 'Cluster 1' and so shifts every set colour after it.
+    after 'Cluster 1' and so shifts every set colour after it. Text parts
+    ignore case, so 'pDC' sorts among 'P' names, not after 'Z'.
 
     Parameters:
     -----------
@@ -394,7 +395,7 @@ def natural_sort_key(label):
       Alternating text and integer parts of label.
     """
     return [
-        int(part) if part.isdigit() else part
+        int(part) if part.isdigit() else part.lower()
         for part in re.split(r'(\d+)', label)
     ]
 
@@ -404,8 +405,9 @@ def natural_set_categorical(labels):
     """
     Make categorical set list in natural order, with 'Unassigned' last.
 
-    Vitessce colours sets by category order, so this order also fixes each
-    set's colour; plain categories would sort names as text.
+    Viewer lists and colours sets in this order (its set order patch
+    sorts by same rule); plain categories would sort names as text. Names
+    equal but for case keep text order.
 
     Parameters:
     -----------
@@ -418,7 +420,10 @@ def natural_set_categorical(labels):
       Labels as strings, categories in natural order, 'Unassigned' last.
     """
     labels = pd.Series(labels, dtype=object).astype(str).to_numpy()
-    names = sorted(set(labels) - {'Unassigned'}, key=natural_sort_key)
+    names = sorted(
+        set(labels) - {'Unassigned'},
+        key=lambda name: (natural_sort_key(name), name),
+    )
     if 'Unassigned' in labels:
         names.append('Unassigned')
 

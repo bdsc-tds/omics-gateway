@@ -110,6 +110,26 @@ export function gatewayCompleteSetColours(type, current, loaded, setter) {
   if (missing.length) setter([...current, ...missing]);
 }
 
+// Order set names as data prep does: numbers by value, case ignored,
+// Unassigned last; Vitessce sorts them as plain text
+export function gatewaySetNameCompare(a, b) {
+  if ((a === 'Unassigned') !== (b === 'Unassigned')) {
+    return a === 'Unassigned' ? 1 : -1;
+  }
+  const partsA = String(a).split(/(\d+)/);
+  const partsB = String(b).split(/(\d+)/);
+  const compare = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
+  for (let i = 0; i < Math.min(partsA.length, partsB.length); i += 1) {
+    // Odd parts are digit runs, since split keeps captured separators
+    const order =
+      i % 2
+        ? Number(partsA[i]) - Number(partsB[i])
+        : compare(partsA[i].toLowerCase(), partsB[i].toLowerCase());
+    if (order) return order;
+  }
+  return partsA.length - partsB.length || compare(a, b);
+}
+
 // Palette slot of first-level set: its position in config's order if listed,
 // else Vitessce's index among sets present
 export function gatewaySetColourIndex(parentPath, name, index) {
