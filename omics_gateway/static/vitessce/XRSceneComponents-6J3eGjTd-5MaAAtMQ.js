@@ -1,6 +1,6 @@
-import { X as e, nt as t, st as n } from "./index-BL5KKRfQ-CDcuc5_i.js";
-import { a as r, i } from "./OrbitControls-0VshjAI9.js";
-import { r as a } from "./spatial-three-CIvrXm6o-rTJL7Oda.js";
+import { X as e, nt as t, st as n } from "./index-BL5KKRfQ-DJGGyA1U.js";
+import { a as r, i } from "./OrbitControls-B3uWY3Qe.js";
+import { r as a } from "./spatial-three-CIvrXm6o-0t8cPzVD.js";
 //#region node_modules/vitessce/dist/XRSceneComponents-6J3eGjTd.js
 var o = e(), s = /* @__PURE__ */ n(t(), 1);
 function c(e, t) {
