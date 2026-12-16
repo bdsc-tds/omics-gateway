@@ -8,6 +8,7 @@ and store sample listing. Library only: run converters, not this module.
 
 # Import utility modules
 import os
+import re
 import resource
 import shutil
 import time
@@ -372,6 +373,56 @@ def read_joint_cells(joint_csv, sample_id):
         raise ValueError(f'Duplicate cell ids for {sample_id} in {joint_csv}.')
 
     return cells.drop(columns='sample')
+
+
+# Function to split label into parts that sort numbers by value
+def natural_sort_key(label):
+    """
+    Split label into text and integer parts for natural sorting.
+
+    Keeps 'Cluster 10' after 'Cluster 9', where plain string sort puts it
+    after 'Cluster 1' and so shifts every set colour after it.
+
+    Parameters:
+    -----------
+    label: str
+      Label to sort.
+
+    Returns:
+    --------
+    key: list
+      Alternating text and integer parts of label.
+    """
+    return [
+        int(part) if part.isdigit() else part
+        for part in re.split(r'(\d+)', label)
+    ]
+
+
+# Function to build set list column in order viewer colours sets by
+def natural_set_categorical(labels):
+    """
+    Make categorical set list in natural order, with 'Unassigned' last.
+
+    Vitessce colours sets by category order, so this order also fixes each
+    set's colour; plain categories would sort names as text.
+
+    Parameters:
+    -----------
+    labels: array-like
+      One label per cell, 'Unassigned' for cells without set.
+
+    Returns:
+    --------
+    column: pandas.Categorical
+      Labels as strings, categories in natural order, 'Unassigned' last.
+    """
+    labels = pd.Series(labels, dtype=object).astype(str).to_numpy()
+    names = sorted(set(labels) - {'Unassigned'}, key=natural_sort_key)
+    if 'Unassigned' in labels:
+        names.append('Unassigned')
+
+    return pd.Categorical(labels, categories=names)
 
 
 # Function to copy joint analysis set lists into table's obs

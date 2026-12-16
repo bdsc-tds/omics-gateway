@@ -45,6 +45,7 @@ from generate_datasets_tsv import (
 from spatial_common import (
     ALL_CELLS_UMAP_SUFFIX,
     downcast_int64_obs,
+    natural_set_categorical,
     normalise_string_dtypes,
     peak_rss_gb,
     remove_existing_elements,
@@ -104,7 +105,7 @@ def merge_tables(sdata, samples):
         if isinstance(dtype, pd.CategoricalDtype) and c != 'region'
     ]
     for column in set_cols:
-        merged.obs[column] = pd.Categorical(merged.obs[column].astype(str))
+        merged.obs[column] = natural_set_categorical(merged.obs[column])
     regions = [table.obs['region'].iloc[0] for table in tables]
     merged.obs['region'] = pd.Categorical(
         merged.obs['region'].astype(str), categories=regions

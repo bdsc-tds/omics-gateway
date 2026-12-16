@@ -52,6 +52,7 @@ from spatial_common import (
     TILE,
     add_genes_detected,
     downcast_int64_obs,
+    natural_set_categorical,
     normalise_string_dtypes,
     peak_rss_gb,
     quarter_turn_matrix,
@@ -165,12 +166,12 @@ def build_table(outs, cells, rctd_csv, prefix, region, cell_shapes, scale):
     confident = first.where(
         ~rctd['spot_class'].reindex(cells.index).isin(REJECT_CLASSES)
     )
-    obs['cell_type'] = pd.Categorical(confident.fillna('Unassigned').values)
-    obs['cell_type_best_guess'] = pd.Categorical(
-        first.fillna('Unassigned').values
+    obs['cell_type'] = natural_set_categorical(confident.fillna('Unassigned'))
+    obs['cell_type_best_guess'] = natural_set_categorical(
+        first.fillna('Unassigned')
     )
     # String categories: int64 column would blank viewer metrics
-    obs['cluster'] = pd.Categorical(cells['cluster'].astype(str).values)
+    obs['cluster'] = natural_set_categorical(cells['cluster'])
 
     table = ad.AnnData(X=counts.X, obs=obs, var=counts.var)
     add_genes_detected(table)
