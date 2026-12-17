@@ -166,10 +166,13 @@ const PATCHES = [
     replace: 'T = n ? gatewayDotPlotHeight(Xc(s - w - _ - 50, 10, 1 / 0), C) :',
   },
   {
-    // Transcripts load below Vitessce's zoom -1 cutoff, in coarser tiles
+    // Transcripts load below Vitessce's zoom -1 cutoff, in coarser tiles sized
+    // in image pixels, not transcripts' own units (q: their transform)
     name: 'point min zoom',
     find: 'maxZoom: -1,\n      minZoom: -1,\n      tileSize: 512,',
-    replace: `maxZoom: -1,\n      minZoom: ${POINT_MIN_ZOOM},\n      tileSize: 512,`,
+    replace:
+      `maxZoom: -1,\n      minZoom: ${POINT_MIN_ZOOM},\n` +
+      '      tileSize: 512 / (q ? Math.hypot(q[0], q[1]) : 1),',
   },
   {
     // Transcripts stay visible when zoomed out (radius is in world units);
