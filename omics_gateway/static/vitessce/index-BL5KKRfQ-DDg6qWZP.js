@@ -145962,9 +145962,9 @@ async function bTn(e) {
 	if (!t) throw Error(`Unknown compression method identifier: ${e.Compression}`);
 	return new (await (t()))(e);
 }
-aI([void 0, 1], () => import("./raw-w7TePRXB-D_CZ5g8o.js").then((e) => e.default)), aI(5, () => import("./lzw-DAUWrBuT-CA2In1_B.js").then((e) => e.default)), aI(6, () => {
+aI([void 0, 1], () => import("./raw-w7TePRXB-BqpAlQfg.js").then((e) => e.default)), aI(5, () => import("./lzw-DAUWrBuT-Cpovy2W9.js").then((e) => e.default)), aI(6, () => {
 	throw Error("old style JPEG compression is not supported.");
-}), aI(7, () => import("./jpeg-CdzE0ptp-b0OzzQFd.js").then((e) => e.default)), aI([8, 32946], () => import("./deflate-BzALa-XV-BcrXKdic.js").then((e) => e.default)), aI(32773, () => import("./packbits-D3Iz22kM-vs8REkl_.js").then((e) => e.default)), aI(34887, () => import("./lerc-DxJcoJmk-DfV4ssbI.js").then(async (e) => (await e.zstd.init(), e)).then((e) => e.default)), aI(50001, () => import("./webimage-DS-xxFEP-rwEfdmzD.js").then((e) => e.default));
+}), aI(7, () => import("./jpeg-CdzE0ptp-CU1UyMmA.js").then((e) => e.default)), aI([8, 32946], () => import("./deflate-BzALa-XV-pHJ0Tz09.js").then((e) => e.default)), aI(32773, () => import("./packbits-D3Iz22kM-B27r1U0B.js").then((e) => e.default)), aI(34887, () => import("./lerc-DxJcoJmk-CorqBIfc.js").then(async (e) => (await e.zstd.init(), e)).then((e) => e.default)), aI(50001, () => import("./webimage-DS-xxFEP-CobrmCIJ.js").then((e) => e.default));
 function oI(e, t, n, r = 1) {
 	return new (Object.getPrototypeOf(e)).constructor(t * n * r);
 }
@@ -176778,7 +176778,7 @@ var vXn = class extends NFn {
 			visible: c,
 			maxZoom: -1,
 			minZoom: -3,
-			tileSize: 512,
+			tileSize: 512 / (L ? Math.hypot(L[0], L[1]) : 1),
 			getTileData: async (t) => {
 				if (!c) return {
 					src: {
@@ -177584,7 +177584,7 @@ var CXn = class extends W.Component {
 		return e ? n : t;
 	}
 }, wXn = W.lazy(async () => {
-	let { SpatialWrapper: e } = await import("./spatial-three-CIvrXm6o-0t8cPzVD.js").then((e) => e.i).then((e) => e.a);
+	let { SpatialWrapper: e } = await import("./spatial-three-CIvrXm6o-OIsZ0HnQ.js").then((e) => e.i).then((e) => e.a);
 	return { default: e };
 }), TXn = W.forwardRef((e, t) => (0, G.jsx)("div", {
 	ref: t,
@@ -177600,7 +177600,7 @@ var CXn = class extends W.Component {
 		})
 	})
 })), EXn = W.lazy(async () => {
-	let { SpatialWrapper: e } = await import("./spatial-accelerated-CQFSvutM-DbHfeDbF.js");
+	let { SpatialWrapper: e } = await import("./spatial-accelerated-CQFSvutM-RgsUMJeN.js");
 	return { default: e };
 }), DXn = W.forwardRef((e, t) => (0, G.jsx)("div", {
 	ref: t,
@@ -191394,7 +191394,7 @@ r4n({
 	config: W3n.config
 }, { pluginType: "dataFetcher" });
 var J3n = W.lazy(async () => {
-	let { HiGlassComponent: e } = await import("./higlass-D5cb0gLf-DSdXreKy.js");
+	let { HiGlassComponent: e } = await import("./higlass-D5cb0gLf-nJ5Ohqqe.js");
 	return { default: e };
 }), UW = 800;
 function Y3n(e, t) {
@@ -194025,7 +194025,7 @@ function a6n(e) {
 		parentClassName: t.neuroglancerWrapper
 	})] });
 }
-var o6n = W.lazy(() => import("./ReactNeuroglancer-ekECc1NK-DyGYOXr7.js"));
+var o6n = W.lazy(() => import("./ReactNeuroglancer-ekECc1NK-mYrIQ3ZY.js"));
 function s6n(e, t) {
 	let { pickedAnnotationLayer: n, pickedRenderLayer: r } = t;
 	for (let t of e.layerManager.managedLayers) {

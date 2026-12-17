@@ -1,6 +1,6 @@
-import { X as e } from "./index-BL5KKRfQ-DJGGyA1U.js";
-import { r as t } from "./spatial-three-CIvrXm6o-0t8cPzVD.js";
-import { t as n } from "./xrStore-DM7jT_t7-wFlKhr0H.js";
+import { X as e } from "./index-BL5KKRfQ-DDg6qWZP.js";
+import { r as t } from "./spatial-three-CIvrXm6o-OIsZ0HnQ.js";
+import { t as n } from "./xrStore-DM7jT_t7-D0xVsus1.js";
 //#region node_modules/vitessce/dist/XRWrapper-CvxDGpoj.js
 var r = e();
 function i({ children: e }) {
