@@ -143,6 +143,16 @@ circles; move them clear */
   background: #f0f0f0;
 }
 
+.gateway-tab-switch {
+  opacity: 0.7;
+}
+
+.gateway-tab-switch:hover,
+.gateway-tab-switch:focus-visible {
+  outline: none;
+  opacity: 1;
+}
+
 /* Tab switch label; drawn here so title text, which names exports, omits it */
 .gateway-tab-switch::after {
   content: attr(data-gateway-label);

@@ -19127,7 +19127,6 @@ var _e = {
 	font: "inherit",
 	fontSize: "0.85em",
 	lineHeight: 1.4,
-	opacity: .7,
 	cursor: "pointer",
 	verticalAlign: "middle"
 };
