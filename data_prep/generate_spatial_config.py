@@ -1118,16 +1118,16 @@ def generate_config(
     breakdown = vc.add_view('gatewayCellTypeCounts', dataset=dataset)
     # Rows follow whichever cell-type list sets are ticked from, so its sets
     # compare by own types; default is first set list only
-    cell_type_lists = [
-        c.replace('_', ' ').title()
-        for c in paths['obs_set_cols']
-        if c.startswith('cell_type')
-    ]
-    if len(cell_type_lists) > 1:
+    set_lists = [c.replace('_', ' ').title() for c in paths['obs_set_cols']]
+    cell_type_lists = [name for name in set_lists if 'Cell Type' in name]
+    if cell_type_lists and cell_type_lists != set_lists[:1]:
         breakdown.set_props(rowHierarchies=cell_type_lists)
-    # Spot rows are their first set list (often clusters), not cell types
+    # Spot rows are their first set list (often clusters), not cell types;
+    # so are cell rows without cell-type list
     if obs_type != 'cell':
         breakdown.set_props(title=f'{obs_type.capitalize()} Sets in Selection')
+    elif set_lists and not cell_type_lists:
+        breakdown.set_props(title=f'{set_lists[0]} in Selection')
     description = vc.add_view('description', dataset=dataset)
     description.set_props(description=os.path.splitext(name)[0])
     # Metric list takes status panel's slot, least used one
