@@ -436,7 +436,8 @@ def add_set_columns(obs, cells, ids):
     Add every non-key column of joint analysis rows as categorical set list.
 
     Cells absent from analysis, or missing value, become 'Unassigned', since
-    Vitessce's obsSets view cannot render missing values.
+    Vitessce's obsSets view cannot render missing values. Sets are listed in
+    natural order, 'Unassigned' last.
 
     Parameters:
     -----------
@@ -453,8 +454,17 @@ def add_set_columns(obs, cells, ids):
     """
     set_cols = [c for c in cells.columns if c not in JOINT_KEY_COLUMNS]
     for column in set_cols:
-        values = cells[column].reindex(ids).fillna('Unassigned').astype(str)
-        obs[column] = pd.Categorical(values.to_numpy())
+        values = cells[column].reindex(ids)
+        # Missing values make integer columns float; label 1, not 1.0
+        known = values.dropna()
+        if (
+            pd.api.types.is_float_dtype(values)
+            and (known == known.round()).all()
+        ):
+            values = values.astype('Int64')
+        obs[column] = natural_set_categorical(
+            values.astype(object).where(values.notna(), 'Unassigned')
+        )
 
 
 # Function to list child element names of zarr group directory
