@@ -78,7 +78,6 @@ data/spatial/
     vitessce_configs/                       configs of every store, whatever its folder
         <sample>.vitessce.json              viewer config, with the Metric layer
         <sample>.nometrics.vitessce.json    viewer config, without it
-        <sample>.metrics.json               per-cell values shown in cell tooltips
 data/qc/
     scrna/<dataset_id>/                     one folder per dataset_id in datasets.tsv
         <N>_<step>/                         e.g. 1_preprocessing, 2_normalisation

@@ -121,11 +121,10 @@ conda run -n spatial python data_prep/generate_spatial_config.py \
     --zarr data/spatial/xenium/<sample>.zarr
 ```
 
-This writes three files into `data/spatial/vitessce_configs/`, the one config folder shared by every store:
+This writes two files into `data/spatial/vitessce_configs/`, the one config folder shared by every store:
 
-- `<sample>.vitessce.json`, the viewer config with a Metric layer, which colours cells by measurements such as cell area, transcript count or genes detected;
-- `<sample>.nometrics.vitessce.json`, the same config without it;
-- `<sample>.metrics.json`, the per-cell measurements shown in cell tooltips.
+- `<sample>.vitessce.json`, the viewer config with a Metric layer, which colours cells by measurements such as cell area, transcript count or genes detected, and adds the measurement picked to cell tooltips while it is shown;
+- `<sample>.nometrics.vitessce.json`, the same config without it.
 
 The gateway's `SPATIAL_METRICS` setting picks which of the two configs the browser links to.
 
