@@ -160,6 +160,25 @@ const PATCHES = [
       '  }), l?.map((w) => {',
   },
   {
+    // Tooltips get loaded segmentation feature columns and their row ids;
+    // after 'spot tooltip sets data' (Cs: feature data, Fi: matrix indices)
+    name: 'metric tooltip data',
+    find: 'obsSegmentationsSetsData: us, obsSpotsSetsData: Uc,',
+    replace:
+      'obsSegmentationsSetsData: us, obsSpotsSetsData: Uc, ' +
+      'gatewaySegmentationsFeatureData: Cs, gatewaySegmentationsMatrixIndices: Fi,',
+  },
+  {
+    // Segmentation rows gain shown Metric layer's value (F: sets data, Q:
+    // obs type, T: hovered id, g, h, p: layers, channels, channel values)
+    name: 'metric tooltip',
+    find: 'F = m?.[w]?.[_], $ = DLr(F, Q, T, L, N);',
+    replace:
+      'F = m?.[w]?.[_], $ = gatewayMetricTooltipInfo(DLr(F, Q, T, L, N), Q, T, ' +
+      'g, h, p?.[0], t.gatewaySegmentationsFeatureData, ' +
+      't.gatewaySegmentationsMatrixIndices);',
+  },
+  {
     // Dot plot height grows with genes (C: dot plot data)
     name: 'dot plot height',
     find: 'T = n ? Xc(s - w - _ - 50, 10, 1 / 0) :',
@@ -402,7 +421,8 @@ function patchVitessce() {
         'GatewayGeneChips, gatewayGeneChipsHeight, GatewaySetButtons, ' +
         'gatewayRowGroupExtent, ' +
         'gatewayMicronsPerUnit, gatewayScaleBarLayers, gatewaySetColourIndex, ' +
-        'gatewayCompleteSetColours, gatewaySetNameCompare, gatewayViewMapping';
+        'gatewayCompleteSetColours, gatewaySetNameCompare, gatewayViewMapping, ' +
+        'gatewayMetricTooltipInfo';
       const header = `import { ${names} } from ${JSON.stringify(PATCH_MODULE)};\n`;
       return { code: header + patched, map: null };
     },

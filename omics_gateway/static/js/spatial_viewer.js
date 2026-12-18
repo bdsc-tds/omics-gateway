@@ -66,7 +66,6 @@
       });
       observer.disconnect();
       patchSpatialLegends(root);
-      patchMetricTooltips();
       orderLayerRows(root);
       limitLassoToCells(root);
       addExportButtons(root, configUrl);
@@ -139,104 +138,6 @@
     new MutationObserver(constrain).observe(document.body, {
       childList: true,
       subtree: true,
-    });
-  }
-
-  // Vitessce tooltips list only ids and sets: add selected metric from
-  // generator's sidecar, fetched on first hover, while Metric layer is on
-  function patchMetricTooltips() {
-    // By sidecar URL: sample switch replaces ?config= without reloading page
-    const sidecars = {};
-
-    // Values of current config's sidecar; null until fetched
-    function currentValues() {
-      const url = new URLSearchParams(window.location.search).get('config');
-      const valuesUrl = (url || '').replace(
-        /\.vitessce\.json$/,
-        '.metrics.json',
-      );
-      if (!url || valuesUrl === url) return null;
-      if (!sidecars[valuesUrl]) {
-        sidecars[valuesUrl] = { values: null };
-        fetch(valuesUrl)
-          .then((response) => response.json())
-          .then((json) => {
-            sidecars[valuesUrl].values = json;
-            patch();
-          });
-      }
-      return sidecars[valuesUrl].values;
-    }
-
-    function format(value) {
-      if (value === null) return 'n/a';
-      return Number.isInteger(value) ? String(value) : value.toFixed(2);
-    }
-
-    // Row's eye icon never changes, but its swatch is blank while hidden
-    function metricLayerVisible() {
-      const names = document.querySelectorAll('[class*="imageLayerName"]');
-      for (let i = 0; i < names.length; i++) {
-        if (names[i].textContent.trim() !== 'Metric') continue;
-        const row = names[i].closest('[class*="layerControllerGrid"]');
-        return !!row?.querySelector(
-          '[class*="colorIcon"] svg, [class*="colorIcon"][style*="background"]',
-        );
-      }
-      return false;
-    }
-
-    // Metric list checks its selected row's hidden checkbox
-    function selectedMetric(values) {
-      return values.columns.findIndex((column) => {
-        const input = document.querySelector(
-          `input[type="checkbox"][value="${column}"]`,
-        );
-        return input?.checked;
-      });
-    }
-
-    function patch() {
-      // Tooltip is portalled, and React reuses it across hovered cells
-      const headers = document.querySelectorAll('th');
-      for (let i = 0; i < headers.length; i++) {
-        const th = headers[i];
-        const tbody = th.closest('tbody');
-        // Hovered id is always first row
-        if (!tbody || th !== tbody.querySelector('th')) continue;
-        if (th.textContent === 'Metric ID') {
-          // Metric layer's own, shown while Cell layer is hidden. React
-          // never rewrites constant key, so rename sticks
-          th.textContent = 'Cell ID';
-        } else if (th.textContent !== 'Cell ID') {
-          continue;
-        }
-        // Configs without metrics have no Metric row, so never fetch
-        const values = metricLayerVisible() ? currentValues() : null;
-        const cellId = th.nextElementSibling.textContent;
-        const metric = values ? selectedMetric(values) : -1;
-        const key = `${cellId}|${metric}`;
-        if (tbody.dataset.metricCell === key) continue;
-        tbody.dataset.metricCell = key;
-        const old = tbody.querySelector('tr[data-metric-row]');
-        if (old) old.remove();
-        if (metric < 0) continue;
-        const cellValues = values.cells[cellId];
-        if (!cellValues) continue;
-        const row = document.createElement('tr');
-        row.dataset.metricRow = '';
-        const name = document.createElement('th');
-        name.textContent = values.columns[metric];
-        const value = document.createElement('td');
-        value.textContent = format(cellValues[metric]);
-        row.append(name, value);
-        tbody.append(row);
-      }
-    }
-    new MutationObserver(patch).observe(document.body, {
-      childList: true,
-      subtree: true,
-      characterData: true,
     });
   }
 

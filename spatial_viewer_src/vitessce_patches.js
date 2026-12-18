@@ -138,6 +138,56 @@ export function gatewaySetColourIndex(parentPath, name, index) {
   return position >= 0 ? position : index;
 }
 
+// Metric channel's obsType: METRIC_TYPE in generate_spatial_config.py
+const METRIC_TYPE = 'metric';
+// Position of each cell ID, per obsIndex array of loaded metric columns
+const obsPositions = new WeakMap();
+
+// Hovered segmentation's tooltip rows plus shown Metric layer's value, read
+// from column loaded to colour it; Metric's own ID row is renamed Cell ID
+export function gatewayMetricTooltipInfo(
+  info,
+  obsType,
+  obsId,
+  layerScopes,
+  channelScopesByLayer,
+  channelCoordination,
+  featureData,
+  matrixIndices,
+) {
+  let rows = info;
+  if (obsType === METRIC_TYPE) {
+    const { 'Metric ID': id, ...sets } = info;
+    rows = { 'Cell ID': id, ...sets };
+  }
+  for (const layer of layerScopes ?? []) {
+    for (const channel of channelScopesByLayer?.[layer] ?? []) {
+      const {
+        obsType: type,
+        spatialChannelVisible,
+        featureSelection,
+      } = channelCoordination?.[layer]?.[channel] ?? {};
+      if (type !== METRIC_TYPE || !spatialChannelVisible) continue;
+      const values = featureData?.[layer]?.[channel]?.[0];
+      const obsIndex = matrixIndices?.[layer]?.[channel]?.obsIndex;
+      if (!values || !obsIndex || !featureSelection?.length) return rows;
+      if (!obsPositions.has(obsIndex)) {
+        obsPositions.set(obsIndex, new Map(obsIndex.map((id, i) => [id, i])));
+      }
+      const position = obsPositions.get(obsIndex).get(obsId);
+      if (position === undefined) return rows;
+      const value = values[position];
+      return {
+        ...rows,
+        [featureSelection[0]]: Number.isInteger(value)
+          ? String(value)
+          : value.toFixed(2),
+      };
+    }
+  }
+  return rows;
+}
+
 const SCALE_BAR_COLOUR = [0, 0, 0];
 const SCALE_BAR_BOX = [255, 255, 255, 110];
 // Box margin around bar and label, and label glyph size, in screen pixels
